@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { siteConfig } from '@/config/site'
 import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BrandMark from '@/components/BrandMark'
 
 export default function Header() {
   const pathname = usePathname()
@@ -25,10 +26,10 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line/80 bg-background/90 backdrop-blur-xl">
       <div className="page-shell flex h-[72px] items-center justify-between">
         <Link href="/" className="group flex items-center gap-2" aria-label={`${siteConfig.name} home`}>
+          <BrandMark />
           <span className="font-display text-xl font-extrabold tracking-[-0.045em] text-text-primary">
             {siteConfig.name}
           </span>
-          <span className="h-2 w-2 rounded-full bg-accent transition-transform group-hover:translate-y-[-2px]" />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
