@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
+  icons: {
+    icon: [{ url: '/levervantage-mark.webp', type: 'image/webp' }],
+    apple: [{ url: '/levervantage-mark.webp', type: 'image/webp' }],
+  },
   robots: 'index, follow',
   alternates: {
     canonical: '/',
@@ -47,9 +51,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      </head>
       <body className="bg-background text-text-primary antialiased min-h-screen flex flex-col">
         <GoogleAnalytics />
         <Header />

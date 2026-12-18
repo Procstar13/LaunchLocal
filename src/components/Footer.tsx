@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { siteConfig } from '@/config/site'
 import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BrandMark from '@/components/BrandMark'
 
 export default function Footer() {
   return (
@@ -8,9 +9,9 @@ export default function Footer() {
       <div className="page-shell py-14">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr_0.7fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-2">
+            <Link href="/" className="inline-flex items-center gap-2" aria-label={`${siteConfig.name} home`}>
+              <BrandMark size={40} />
               <span className="font-display text-2xl font-extrabold tracking-[-0.045em] text-text-primary">{siteConfig.name}</span>
-              <span className="h-2 w-2 rounded-full bg-accent" />
             </Link>
             <p className="mt-4 max-w-sm text-base leading-7 text-text-secondary">
               Practical AI education, business process audits, and custom implementations for small businesses.
