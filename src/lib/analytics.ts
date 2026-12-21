@@ -24,26 +24,26 @@ declare global {
 }
 
 const offersByFormLabel: Record<string, OfferAnalytics> = {
-  'AI Fundamentals — $250': { offerId: 'ai_fundamentals', offerName: 'AI Fundamentals' },
-  'Build & Manage Your Website With AI — $450': {
+  'AI Fundamentals — starting at $250': { offerId: 'ai_fundamentals', offerName: 'AI Fundamentals' },
+  'Build & Manage Your Website With AI — starting at $450': {
     offerId: 'ai_website_workshop',
     offerName: 'Build & Manage Your Website With AI',
   },
-  'AI Working Session — $750': { offerId: 'ai_working_session', offerName: 'AI Working Session' },
-  'AI Operations Day — $1,500': { offerId: 'ai_operations_day', offerName: 'AI Operations Day' },
+  'AI Working Session — custom pricing': { offerId: 'ai_working_session', offerName: 'AI Working Session' },
+  'AI Operations Day — custom pricing': { offerId: 'ai_operations_day', offerName: 'AI Operations Day' },
   'Business Process Audit — $650': {
     offerId: 'business_process_audit',
     offerName: 'Business Process Audit',
   },
-  'Build & Implementation — starting at $2,500': {
+  'Build & Implementation — custom pricing': {
     offerId: 'implementation',
     offerName: 'Build & Implementation',
   },
-  'Local Business Launch — $999': {
+  'Local Business Launch — starting at $999': {
     offerId: 'local_business_launch',
     offerName: 'Local Business Launch',
   },
-  'Local Growth — $249/month': { offerId: 'local_growth', offerName: 'Local Growth' },
+  'Local Growth — custom pricing': { offerId: 'local_growth', offerName: 'Local Growth' },
   'Website Tune-Up — starting at $349': {
     offerId: 'website_tune_up',
     offerName: 'Website Tune-Up',

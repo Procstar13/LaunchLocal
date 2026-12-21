@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: 'How is automation priced?',
-    answer: 'Automation work is custom-scoped after an audit because the number of systems, workflow complexity, access requirements, and testing needs vary. You will receive a clear scope before implementation begins.',
+    answer: 'Automation and AI implementation are priced by proposal because the systems involved, workflow complexity, and expected business impact vary. You will receive a clear scope and price before implementation begins.',
   },
   {
     question: 'Will automation remove people from the process?',
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     question: 'Do you still build and improve websites?',
-    answer: 'Yes. Website launches, ongoing local visibility support, and Website Tune-Ups remain available as supporting services. Those offers have published pricing on the website services page.',
+    answer: 'Yes. Website launches, ongoing local visibility support, and Website Tune-Ups remain available as supporting services. Website launches start at $999 and Tune-Ups start at $349. Ongoing management is quoted based on your business needs.',
   },
 ]
 

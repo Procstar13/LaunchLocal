@@ -19,7 +19,7 @@ export default function Pricing() {
           <div className="eyebrow">Website &amp; local visibility services</div>
           <h2 className="section-title">Need the customer-facing side fixed, too?</h2>
           <p className="section-copy mt-5">
-            Automation is our primary focus. We also offer clear, fixed-price website and local visibility services when the front end of your lead flow needs work.
+            Automation is our primary focus. We also offer website and local visibility services with clear starting prices and tailored proposals when the front end of your lead flow needs work.
           </p>
         </div>
 
@@ -44,12 +44,9 @@ export default function Pricing() {
               <h3 className="font-display text-3xl font-bold text-text-primary">{tier.name}</h3>
               <p className="mt-4 max-w-xl min-h-20 text-lg leading-7 text-text-secondary">{tier.description}</p>
 
-              <div className="mt-7 flex items-end gap-2">
-                <span className="font-display text-5xl font-extrabold tracking-tight text-text-primary">
-                  ${tier.price.toLocaleString('en-US')}
-                </span>
-                <span className="pb-1 text-sm font-semibold text-text-muted">{tier.priceLabel}</span>
-              </div>
+              <p className="mt-7 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">
+                {tier.priceDisplay}
+              </p>
               {tier.setupNote && (
                 <p className="mt-2 text-sm font-semibold text-text-secondary">{tier.setupNote}</p>
               )}
@@ -117,7 +114,7 @@ export default function Pricing() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <p className="max-w-2xl text-sm leading-6 text-text-secondary">
-            Custom automation is audited and scoped separately. Website add-ons and extra pages can also be quoted as needed.
+            We evaluate your existing systems, needs, and goals before proposing custom work. You will receive a clear scope and price before work begins.
           </p>
           <Link href="/pricing" className="shrink-0 text-sm font-bold text-text-primary hover:text-accent">
             Compare the offers <span aria-hidden="true">→</span>

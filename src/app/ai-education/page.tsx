@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const individualSessions = [
   {
     title: 'AI Fundamentals for Business Owners',
-    price: '$250',
+    price: 'Starting at $250',
     duration: '60-minute guided session',
     description: 'Understand what AI can do for your business, practice using AI tools effectively, and explore practical ways to save time.',
     outcomes: ['Understand AI capabilities and limitations', 'Practice prompts for real business tasks', 'Identify opportunities in your daily work'],
@@ -21,7 +21,7 @@ const individualSessions = [
   },
   {
     title: 'Build & Manage Your Website With AI',
-    price: '$450',
+    price: 'Starting at $450',
     duration: '90-minute hands-on workshop',
     description: 'Learn to create, publish, and maintain your own website using an AI assistant, GitHub, and Vercel, with an introduction to contact forms.',
     outcomes: ['Build and publish a starter website', 'Learn to make edits and manage updates', 'Understand hosting, domains, and contact form setup'],
@@ -34,9 +34,8 @@ const individualSessions = [
 const businessSessions = [
   {
     title: 'AI Working Session',
-    price: '$750',
+    price: 'Custom pricing',
     duration: 'Private half-day session',
-    label: 'Introductory price',
     description: 'Use examples from your business to build and practice practical AI-assisted processes around your highest-priority work.',
     outcomes: [
       '30–45-minute intake before the session',
@@ -50,9 +49,8 @@ const businessSessions = [
   },
   {
     title: 'AI Operations Day',
-    price: '$1,500',
+    price: 'Custom pricing',
     duration: 'Private full-day session',
-    label: 'Introductory price',
     description: 'Turn priority business tasks into documented, reusable AI-assisted processes, starting with the opportunities that offer the clearest value.',
     outcomes: [
       'Pre-session intake and example review',
@@ -86,7 +84,7 @@ export default function AIEducationPage() {
               <article key={session.title} className="flex flex-col rounded-xl border border-line bg-white p-8 shadow-sm">
                 <p className="text-sm font-bold text-accent">{session.duration}</p>
                 <h3 className="mt-4 font-display text-3xl font-bold text-text-primary">{session.title}</h3>
-                <p className="mt-4 text-5xl font-extrabold text-text-primary">{session.price}</p>
+                <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">{session.price}</p>
                 <p className="mt-5 leading-7 text-text-secondary">{session.description}</p>
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-6 text-text-secondary">
                   {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent">✓</span>{outcome}</li>)}
@@ -103,7 +101,7 @@ export default function AIEducationPage() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm leading-6 text-text-muted">Website workshop participants may need free third-party accounts. Domain registration, paid services, and ongoing support are not included. Workshop results depend on the project scope and setup time. Session requests are confirmed before payment arrangements are made.</p>
+          <p className="mt-6 text-sm leading-6 text-text-muted">Website workshop participants may need free third-party accounts. Domain registration, paid services, and ongoing support are not included. Workshop results depend on the project scope and setup time. Final session pricing is confirmed before payment arrangements are made.</p>
 
           <div className="mt-20 max-w-3xl border-t border-line pt-16">
             <div className="eyebrow">Customized business training</div>
@@ -113,12 +111,9 @@ export default function AIEducationPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {businessSessions.map((session) => (
               <article key={session.title} className="flex flex-col rounded-xl border border-line bg-white p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-bold text-accent">{session.duration}</p>
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-accent">{session.label}</span>
-                </div>
+                <p className="text-sm font-bold text-accent">{session.duration}</p>
                 <h3 className="mt-4 font-display text-3xl font-bold text-text-primary">{session.title}</h3>
-                <p className="mt-4 text-5xl font-extrabold text-text-primary">{session.price}</p>
+                <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">{session.price}</p>
                 <p className="mt-5 leading-7 text-text-secondary">{session.description}</p>
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-6 text-text-secondary">
                   {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent">✓</span>{outcome}</li>)}
@@ -130,12 +125,12 @@ export default function AIEducationPage() {
                   offerName={session.offerName}
                   placement="ai_education_business_card"
                 >
-                  Request This Session
+                  Discuss Your Session
                 </TrackedOfferLink>
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm leading-6 text-text-muted">Customized training is time-based, not sold by workflow count. Session priorities are agreed during intake, and completed outputs depend on complexity, access, data quality, and system readiness.</p>
+          <p className="mt-6 text-sm leading-6 text-text-muted">Customized training is time-based, not sold by workflow count. We provide a tailored proposal based on your goals and session priorities, and completed outputs depend on complexity, access, data quality, and system readiness.</p>
         </div>
       </section>
 
@@ -162,7 +157,7 @@ export default function AIEducationPage() {
               <ul className="mt-6 space-y-4 text-sm leading-6 text-white/70">
                 <li className="flex gap-3"><span className="text-blue-300">✓</span>Integrations, automation, and technical configuration</li>
                 <li className="flex gap-3"><span className="text-blue-300">✓</span>Testing and guardrails around the workflow</li>
-                <li className="flex gap-3"><span className="text-blue-300">✓</span>Projects start at $2,500</li>
+                <li className="flex gap-3"><span className="text-blue-300">✓</span>Custom proposal based on scope and expected impact</li>
               </ul>
             </article>
           </div>

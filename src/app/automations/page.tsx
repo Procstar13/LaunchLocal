@@ -99,17 +99,17 @@ export default function AutomationsPage() {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-300">Audit first. Implementation second.</p>
               <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">Tell us what you use today.</h2>
               <p className="mt-4 max-w-2xl leading-7 text-white/65">
-                We will look at your website, CRM, and follow-up, then recommend the integrations and automations that are worth doing. Implementation projects start at $2,500 and are scoped separately after the workflow and expected result are clear.
+                We will look at your website, CRM, and follow-up, then recommend the integrations and automations that are worth doing. Every business operates differently. We provide a custom implementation proposal based on your existing systems, needs, scope, and expected business impact.
               </p>
             </div>
             <TrackedOfferLink
-              href="/?plan=Business%20Process%20Audit#contact"
+              href="/?plan=Automation#contact"
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
-              offerId="business_process_audit"
-              offerName="Business Process Audit"
+              offerId="implementation"
+              offerName="Build & Implementation"
               placement="automations_bottom_cta"
             >
-              Request a $650 Audit
+              Discuss Your Project
             </TrackedOfferLink>
           </div>
         </div>

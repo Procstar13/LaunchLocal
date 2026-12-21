@@ -5,7 +5,7 @@ import { comparisonRows, pricingFootnote, pricingTiers, veteranDiscountNote } fr
 
 export const metadata: Metadata = {
   title: 'Website & Local Visibility Service Pricing',
-  description: 'Launch for $999 setup, grow for $249/month with a $750 setup, or start a Website Tune-Up from $349. Veteran-owned businesses receive 10% off setup.',
+  description: 'Launch a website from $999, get a tailored proposal for ongoing local visibility, or start a Website Tune-Up from $349. Veteran-owned businesses receive 10% off setup.',
   alternates: { canonical: '/pricing' },
 }
 
@@ -17,7 +17,7 @@ export default function PricingPage() {
       <section className="bg-background py-24 sm:py-32">
         <div className="page-shell">
           <div className="eyebrow">Plan details</div>
-          <h1 className="section-title">Supporting website services with clear pricing.</h1>
+          <h1 className="section-title">Website services tailored to your business.</h1>
           <p className="section-copy mt-5">
             Our primary work is business automation. When your customer-facing foundation also needs attention, Local Business Launch, Local Growth, and Website Tune-Up provide a straightforward place to start.
           </p>
