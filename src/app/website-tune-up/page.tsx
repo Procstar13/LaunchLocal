@@ -83,7 +83,7 @@ export default function WebsiteTuneUpPage() {
               href="/pricing"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-6 py-3 text-sm font-bold text-white hover:border-white"
             >
-              See all pricing
+              Compare website services
             </Link>
           </div>
         </div>

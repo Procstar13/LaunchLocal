@@ -2,8 +2,7 @@ export type PricingTier = {
   name: string
   shortName: string
   description: string
-  price: number
-  priceLabel: string
+  priceDisplay: string
   cta: string
   label?: string
   featured?: boolean
@@ -16,10 +15,9 @@ export const pricingTiers: PricingTier[] = [
     name: 'Local Business Launch',
     shortName: 'Launch',
     description: 'Everything you need to build a professional local presence and start getting found online.',
-    price: 999,
-    priceLabel: 'setup',
+    priceDisplay: 'Starting at $999',
     cta: 'Launch My Business',
-    setupNote: 'One-time · No monthly plan required',
+    setupNote: 'One-time setup · Final quote based on scope',
     features: [
       'Custom 4–10 page mobile-responsive website',
       'Professionally written, locally optimized website content',
@@ -37,11 +35,10 @@ export const pricingTiers: PricingTier[] = [
     name: 'Local Growth',
     shortName: 'Growth',
     description: 'Ongoing management of your website, Google presence, local search visibility, and online reputation.',
-    price: 249,
-    priceLabel: '/ month',
-    cta: 'Grow My Business',
+    priceDisplay: 'Custom pricing',
+    cta: 'Discuss Your Project',
     featured: true,
-    setupNote: '$750 setup · Month-to-month',
+    setupNote: 'Setup and monthly support quoted based on your needs',
     features: [
       'Everything in Local Business Launch, plus:',
       'Website hosting, maintenance, backups, and security',
@@ -61,8 +58,8 @@ export const pricingTiers: PricingTier[] = [
 ]
 
 export const comparisonRows = [
-  { label: 'Payment', values: ['$999 one-time', '$249 / month'] },
-  { label: 'Setup', values: ['$999', '$750'] },
+  { label: 'Payment', values: ['Starting at $999 one-time', 'Custom monthly proposal'] },
+  { label: 'Setup', values: ['Quoted based on scope', 'Custom setup quote'] },
   { label: 'Veteran-owned discount', values: ['10% off setup', '10% off setup'] },
   { label: 'Commitment', values: ['No monthly plan required', 'Month-to-month'] },
   { label: 'Website', values: ['Custom 4–10 page site', 'Included + hosted'] },

@@ -8,7 +8,7 @@ const stages = [
     title: 'AI Education',
     price: 'From $250',
     description: 'Practical education for individuals and teams, built around the work your business already does.',
-    points: ['AI Fundamentals — $250', 'AI Working Session — $750', 'AI Operations Day — $1,500'],
+    points: ['AI Fundamentals', 'AI Working Session', 'AI Operations Day'],
     cta: 'Explore AI sessions',
     href: '/ai-education',
     offerId: 'ai_education_overview' as const,
@@ -30,10 +30,10 @@ const stages = [
     number: '03',
     eyebrow: 'Make it work',
     title: 'Implementation',
-    price: 'Starting at $2,500',
+    price: 'Custom pricing',
     description: 'Turn the right recommendations into working automations, integrations, or internal tools—tested around your team.',
     points: ['Clearly defined scope', 'System connections and guardrails', 'Testing, documentation, and handoff'],
-    cta: 'Discuss an implementation',
+    cta: 'Discuss your project',
     href: '/?plan=Automation#contact',
     offerId: 'implementation' as const,
     offerName: 'Build & Implementation',
@@ -87,7 +87,7 @@ export default function Benefits() {
           <Link href="/business-audit" className="btn-secondary shrink-0">Take the free Snapshot</Link>
         </div>
         <p className="mt-8 text-sm leading-6 text-text-muted">
-          Need a website built for you instead? <Link href="/pricing" className="font-bold text-text-primary hover:text-accent">Explore website services</Link>, including Local Business Launch at $999.
+          Need a website built for you instead? <Link href="/pricing" className="font-bold text-text-primary hover:text-accent">Explore website services</Link>, including Local Business Launch starting at $999.
         </p>
       </div>
     </section>

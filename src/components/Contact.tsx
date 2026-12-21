@@ -4,14 +4,14 @@ import { useState, useEffect } from 'react'
 import { getOfferAnalytics, trackLeadGenerated } from '@/lib/analytics'
 
 const offeringOptions = [
-  'AI Fundamentals — $250',
-  'Build & Manage Your Website With AI — $450',
-  'AI Working Session — $750',
-  'AI Operations Day — $1,500',
+  'AI Fundamentals — starting at $250',
+  'Build & Manage Your Website With AI — starting at $450',
+  'AI Working Session — custom pricing',
+  'AI Operations Day — custom pricing',
   'Business Process Audit — $650',
-  'Build & Implementation — starting at $2,500',
-  'Local Business Launch — $999',
-  'Local Growth — $249/month',
+  'Build & Implementation — custom pricing',
+  'Local Business Launch — starting at $999',
+  'Local Growth — custom pricing',
   'Website Tune-Up — starting at $349',
   'Not sure yet',
 ]
@@ -45,36 +45,36 @@ export default function Contact() {
 
     const planDetails: Record<string, { offering: string; message: string }> = {
       Automation: {
-        offering: 'Build & Implementation — starting at $2,500',
+        offering: 'Build & Implementation — custom pricing',
         message: 'I would like to discuss a workflow or automation opportunity in my business.',
       },
       Launch: {
-        offering: 'Local Business Launch — $999',
+        offering: 'Local Business Launch — starting at $999',
         message: 'I am interested in the Local Business Launch package.',
       },
       Growth: {
-        offering: 'Local Growth — $249/month',
-        message: 'I am interested in the Local Growth plan.',
+        offering: 'Local Growth — custom pricing',
+        message: 'I would like to discuss ongoing Local Growth support and receive a tailored proposal.',
       },
       'Tune-Up': {
         offering: 'Website Tune-Up — starting at $349',
         message: 'I would like to request a Website Tune-Up.',
       },
       'AI Fundamentals': {
-        offering: 'AI Fundamentals — $250',
-        message: 'I would like to book the $250 AI Fundamentals for Business Owners session. Please share scheduling and payment details.',
+        offering: 'AI Fundamentals — starting at $250',
+        message: 'I would like to request the AI Fundamentals for Business Owners session. Please share pricing and scheduling details.',
       },
       'AI Website Workshop': {
-        offering: 'Build & Manage Your Website With AI — $450',
-        message: 'I would like to book the $450 Build & Manage Your Website With AI workshop. Please share scheduling and payment details.',
+        offering: 'Build & Manage Your Website With AI — starting at $450',
+        message: 'I would like to request the Build & Manage Your Website With AI workshop. Please share pricing and scheduling details.',
       },
       'AI Working Session': {
-        offering: 'AI Working Session — $750',
-        message: 'I am interested in the $750 AI Working Session. The business tasks I would like to improve are:',
+        offering: 'AI Working Session — custom pricing',
+        message: 'I would like to discuss a tailored AI Working Session. The business tasks I would like to improve are:',
       },
       'AI Operations Day': {
-        offering: 'AI Operations Day — $1,500',
-        message: 'I am interested in the $1,500 AI Operations Day. The business tasks I would like to improve are:',
+        offering: 'AI Operations Day — custom pricing',
+        message: 'I would like to discuss a tailored AI Operations Day. The business tasks I would like to improve are:',
       },
       'Business Process Audit': {
         offering: 'Business Process Audit — $650',
