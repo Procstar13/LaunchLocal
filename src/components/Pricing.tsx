@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { pricingFootnote, pricingTiers, veteranDiscountNote, websiteTuneUp } from '@/data/pricing'
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import OfferCtas from '@/components/OfferCtas'
 import type { OfferAnalytics } from '@/lib/analytics'
 
 const pricingOfferByShortName: Record<string, OfferAnalytics> = {
@@ -64,15 +64,15 @@ export default function Pricing() {
                 })}
               </ul>
 
-              <TrackedOfferLink
-                href={`/?plan=${encodeURIComponent(tier.shortName)}#contact`}
-                className={tier.featured ? 'btn-primary mt-8' : 'btn-secondary mt-8'}
-                offerId={getPricingOffer(tier.shortName).offerId}
-                offerName={getPricingOffer(tier.shortName).offerName}
-                placement="homepage_website_offer"
-              >
-                {tier.cta}
-              </TrackedOfferLink>
+              <div className="mt-8">
+                <OfferCtas
+                  contactHref={`/?plan=${encodeURIComponent(tier.shortName)}#contact`}
+                  placement="homepage_website_offer"
+                  offerId={getPricingOffer(tier.shortName).offerId}
+                  offerName={getPricingOffer(tier.shortName).offerName}
+                  primaryClassName={tier.featured ? 'btn-primary' : 'btn-secondary'}
+                />
+              </div>
             </article>
           ))}
         </div>
@@ -91,19 +91,18 @@ export default function Pricing() {
               </span>
               <span className="pb-1 text-sm font-semibold text-text-muted">{websiteTuneUp.priceLabel}</span>
             </div>
-            <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-              <Link href={websiteTuneUp.href} className="btn-secondary">
-                {websiteTuneUp.cta}
-              </Link>
-              <TrackedOfferLink
-                href={`/?plan=${encodeURIComponent(websiteTuneUp.shortName)}#contact`}
-                className="btn-primary"
+            <div className="flex w-full flex-col gap-3 lg:items-end">
+              <OfferCtas
+                contactHref={`/?plan=${encodeURIComponent(websiteTuneUp.shortName)}#contact`}
+                placement="homepage_website_tune_up"
                 offerId="website_tune_up"
                 offerName="Website Tune-Up"
-                placement="homepage_website_tune_up"
-              >
-                Request a Tune-Up
-              </TrackedOfferLink>
+                extra={
+                  <Link href={websiteTuneUp.href} className="btn-secondary">
+                    {websiteTuneUp.cta}
+                  </Link>
+                }
+              />
             </div>
           </div>
         </article>

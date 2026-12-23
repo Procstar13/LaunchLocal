@@ -47,7 +47,7 @@ export default function FAQ() {
           <div className="eyebrow">Common questions</div>
           <h2 className="section-title">Straight answers before you commit.</h2>
           <p className="mt-6 max-w-sm leading-7 text-text-secondary">
-            If your question is not here, send it our way. A useful first conversation should feel clear, not salesy.
+            If your question is not here, book a free call or send it our way. A useful first conversation should feel clear, not salesy.
           </p>
         </div>
 

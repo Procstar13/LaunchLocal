@@ -1,4 +1,5 @@
 export type OfferId =
+  | 'discovery_call'
   | 'ai_education_overview'
   | 'ai_fundamentals'
   | 'ai_website_workshop'

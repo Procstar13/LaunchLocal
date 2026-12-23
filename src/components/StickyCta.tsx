@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BookCallLink from '@/components/BookCallLink'
 
 export default function StickyCta() {
   const pathname = usePathname()
@@ -14,15 +14,20 @@ export default function StickyCta() {
       if (isQuestionnaire) { setVisible(false); return }
       const pastIntro = window.scrollY > 360
       const contact = document.getElementById('contact')
+      const booking = document.getElementById('book')
 
-      if (!contact) {
+      const sectionInView = (element: HTMLElement | null) => {
+        if (!element) return false
+        const rect = element.getBoundingClientRect()
+        return rect.top < window.innerHeight * 0.72
+      }
+
+      if (!contact && !booking) {
         setVisible(pastIntro)
         return
       }
 
-      const rect = contact.getBoundingClientRect()
-      const contactInView = rect.top < window.innerHeight * 0.72
-      setVisible(pastIntro && !contactInView)
+      setVisible(pastIntro && !sectionInView(contact) && !sectionInView(booking))
     }
 
     update()
@@ -52,20 +57,17 @@ export default function StickyCta() {
       <div className="page-shell flex items-center justify-between gap-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="hidden min-w-0 sm:block">
           <p className="truncate font-display text-sm font-bold text-text-primary">
-            Learn AI. Find opportunities. Improve your systems.
+            Start with a free 30-minute discovery call.
           </p>
-          <p className="text-xs text-text-muted">Practical workshops from $250</p>
+          <p className="text-xs text-text-muted">No hard sell. No commitment.</p>
         </div>
-        <TrackedOfferLink
-          href="/ai-education"
+        <BookCallLink
           className="btn-primary w-full sm:w-auto sm:min-w-[220px]"
           tabIndex={visible ? 0 : -1}
-          offerId="ai_education_overview"
-          offerName="AI Education"
           placement="sticky_cta"
         >
-          Explore AI Workshops
-        </TrackedOfferLink>
+          Book a free call
+        </BookCallLink>
       </div>
     </div>
   )

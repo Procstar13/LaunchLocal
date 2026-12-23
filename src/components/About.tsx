@@ -1,4 +1,4 @@
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BookCallLink from '@/components/BookCallLink'
 
 const principles = [
   ['Map', 'Document how information and work move through the business today, including the manual workarounds.'],
@@ -44,15 +44,14 @@ export default function About() {
           <p className="max-w-2xl text-lg leading-8 text-white/70">
             Keep your tools. Improve the handoffs between them.
           </p>
-          <TrackedOfferLink
-            href="/?plan=Automation#contact"
+          <BookCallLink
             className="inline-flex shrink-0 items-center font-bold text-blue-300 hover:text-white"
+            placement="homepage_process"
             offerId="implementation"
             offerName="Build & Implementation"
-            placement="homepage_process"
           >
-            Let&apos;s talk <span className="ml-2" aria-hidden="true">↗</span>
-          </TrackedOfferLink>
+            Book a free call <span className="ml-2" aria-hidden="true">↗</span>
+          </BookCallLink>
         </div>
       </div>
     </section>
