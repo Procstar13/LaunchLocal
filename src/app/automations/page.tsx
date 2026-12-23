@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BookCallLink from '@/components/BookCallLink'
 
 export const metadata: Metadata = {
   title: 'Business Automation & System Integration',
@@ -51,15 +51,14 @@ export default function AutomationsPage() {
             Your website, CRM, leads, scheduling, and customer follow-up shouldn&apos;t operate independently. We connect the systems you already use and automate the work between them.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <TrackedOfferLink
-              href="/?plan=Business%20Process%20Audit#contact"
+            <BookCallLink
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+              placement="automations_hero"
               offerId="business_process_audit"
               offerName="Business Process Audit"
-              placement="automations_hero"
             >
-              Request a $650 Process Audit
-            </TrackedOfferLink>
+              Book a free call
+            </BookCallLink>
             <Link
               href="/business-audit"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white hover:border-white"
@@ -67,6 +66,12 @@ export default function AutomationsPage() {
               Start Your Free Systems Snapshot
             </Link>
           </div>
+          <p className="mt-4 text-sm text-white/60">
+            Prefer to write first?{' '}
+            <Link href="/?plan=Business%20Process%20Audit#contact" className="font-bold text-white hover:text-blue-200">
+              Or send a message
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -102,15 +107,19 @@ export default function AutomationsPage() {
                 We will look at your website, CRM, and follow-up, then recommend the integrations and automations that are worth doing. Every business operates differently. We provide a custom implementation proposal based on your existing systems, needs, scope, and expected business impact.
               </p>
             </div>
-            <TrackedOfferLink
-              href="/?plan=Automation#contact"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
-              offerId="implementation"
-              offerName="Build & Implementation"
-              placement="automations_bottom_cta"
-            >
-              Discuss Your Project
-            </TrackedOfferLink>
+            <div className="flex flex-col gap-3">
+              <BookCallLink
+                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+                placement="automations_bottom_cta"
+                offerId="implementation"
+                offerName="Build & Implementation"
+              >
+                Book a free call
+              </BookCallLink>
+              <Link href="/?plan=Automation#contact" className="text-center text-sm font-bold text-white/80 hover:text-white">
+                Or send a message
+              </Link>
+            </div>
           </div>
         </div>
       </section>

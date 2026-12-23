@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { siteConfig } from '@/config/site'
 
 type Answer = string | string[]
 type Answers = Record<string, Answer>
@@ -159,6 +160,7 @@ export default function BusinessAudit() {
         {done ? <div className="py-12 text-center" role="status">
           <h2 className="text-2xl font-bold text-slate-900">Thanks for sharing!</h2>
           <p className="mt-3 text-slate-600">Your Business Systems Snapshot has been submitted. We’ll review your responses and follow up.</p>
+          <p className="mt-6 text-sm text-slate-600">Want to talk sooner? <a className="font-semibold text-blue-700 underline" href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">Book a free call</a>.</p>
         </div> : <>
           <div className="mb-8">
             <div className="flex items-center justify-between text-sm text-slate-500"><span>Step {step + 1} of 4</span><span>{Math.round((step + 1) / 4 * 100)}%</span></div>

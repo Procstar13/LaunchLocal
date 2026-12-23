@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BookCallLink from '@/components/BookCallLink'
+import OfferCtas from '@/components/OfferCtas'
 
 export const metadata: Metadata = {
   title: 'AI Education & Hands-On Workshops',
@@ -72,6 +73,22 @@ export default function AIEducationPage() {
           <div className="eyebrow text-blue-300 before:bg-blue-300">Practical AI education</div>
           <h1 className="mt-5 max-w-4xl font-display text-5xl font-extrabold tracking-tight sm:text-7xl">Learn to use AI with confidence.</h1>
           <p className="mt-7 max-w-2xl text-xl leading-8 text-white/70">No hype or technical background required. Hands-on education for business owners who want to understand the tools and put them to work.</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <BookCallLink
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+              placement="ai_education_hero"
+              offerId="ai_education_overview"
+              offerName="AI Education"
+            >
+              Book a free call
+            </BookCallLink>
+            <Link
+              href="/#contact"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white hover:border-white"
+            >
+              Or send a message
+            </Link>
+          </div>
         </div>
       </section>
       <section className="bg-background py-20 sm:py-28">
@@ -89,15 +106,14 @@ export default function AIEducationPage() {
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-6 text-text-secondary">
                   {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent">✓</span>{outcome}</li>)}
                 </ul>
-                <TrackedOfferLink
-                  className="btn-primary mt-8"
-                  href={`/?plan=${encodeURIComponent(session.plan)}#contact`}
-                  offerId={session.offerId}
-                  offerName={session.offerName}
-                  placement="ai_education_individual_card"
-                >
-                  Book Your Session
-                </TrackedOfferLink>
+                <div className="mt-8">
+                  <OfferCtas
+                    contactHref={`/?plan=${encodeURIComponent(session.plan)}#contact`}
+                    placement="ai_education_individual_card"
+                    offerId={session.offerId}
+                    offerName={session.offerName}
+                  />
+                </div>
               </article>
             ))}
           </div>
@@ -118,15 +134,14 @@ export default function AIEducationPage() {
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-6 text-text-secondary">
                   {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent">✓</span>{outcome}</li>)}
                 </ul>
-                <TrackedOfferLink
-                  className="btn-primary mt-8"
-                  href={`/?plan=${encodeURIComponent(session.plan)}#contact`}
-                  offerId={session.offerId}
-                  offerName={session.offerName}
-                  placement="ai_education_business_card"
-                >
-                  Discuss Your Session
-                </TrackedOfferLink>
+                <div className="mt-8">
+                  <OfferCtas
+                    contactHref={`/?plan=${encodeURIComponent(session.plan)}#contact`}
+                    placement="ai_education_business_card"
+                    offerId={session.offerId}
+                    offerName={session.offerName}
+                  />
+                </div>
               </article>
             ))}
           </div>
@@ -169,20 +184,25 @@ export default function AIEducationPage() {
           <div className="eyebrow">Not sure where to start?</div>
           <h2 className="section-title mt-3">Start with a free Business Systems Snapshot.</h2>
           <p className="section-copy mt-5">Tell us what challenges your team faces and where you would like to improve. Our short questionnaire helps identify potential opportunities for AI, automation, and better use of the software you already have.</p>
-          <Link className="btn-primary mt-7" href="/business-audit">Start Your Free Systems Snapshot</Link>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <BookCallLink className="btn-primary" placement="ai_education_snapshot">
+              Book a free call
+            </BookCallLink>
+            <Link className="btn-secondary" href="/business-audit">Start Your Free Systems Snapshot</Link>
+          </div>
           <div className="mt-12 border-t border-line pt-10">
             <div className="eyebrow">Ready for a deeper look?</div>
           <h2 className="section-title mt-3">Business Process Audit — $650</h2>
           <p className="section-copy mt-5">For businesses ready to improve a specific workflow, we conduct discovery and interviews, map the process, identify bottlenecks and automation opportunities, and provide a written findings report with prioritized recommendations. Implementation is scoped and priced separately.</p>
-          <TrackedOfferLink
-            className="btn-secondary mt-7"
-            href="/?plan=Business%20Process%20Audit#contact"
-            offerId="business_process_audit"
-            offerName="Business Process Audit"
-            placement="ai_education_audit_section"
-          >
-            Request an audit
-          </TrackedOfferLink>
+          <div className="mt-7 max-w-sm">
+            <OfferCtas
+              contactHref="/?plan=Business%20Process%20Audit#contact"
+              placement="ai_education_audit_section"
+              offerId="business_process_audit"
+              offerName="Business Process Audit"
+              primaryClassName="btn-secondary"
+            />
+          </div>
           </div>
         </div>
       </section>

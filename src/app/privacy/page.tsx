@@ -35,6 +35,7 @@ export default function PrivacyPolicy() {
               </p>
               <ul className="list-disc pl-6 mt-4">
                 <li>Contact us through our website or email</li>
+                <li>Book a discovery call through our Google Calendar booking page</li>
                 <li>Request a quote or consultation</li>
                 <li>Engage with our services</li>
               </ul>
@@ -98,7 +99,7 @@ export default function PrivacyPolicy() {
                 6. Third-Party Services
               </h2>
               <p>
-                Our website may contain links to third-party websites or services. We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies before providing any personal information.
+                Our website may contain links to third-party websites or services, including Google Calendar for booking a discovery call. We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies before providing any personal information.
               </p>
             </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BookCallLink from '@/components/BookCallLink'
 import Pricing from '../../components/Pricing'
 import { comparisonRows, pricingFootnote, pricingTiers, veteranDiscountNote } from '@/data/pricing'
 
@@ -58,15 +59,30 @@ export default function PricingPage() {
                 Tell us what is slowing the business down. We&apos;ll recommend an automation audit, Local Business Launch, Local Growth, a Website Tune-Up, or a separately scoped project.
               </p>
             </div>
-            <Link href="/#contact" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600">
-              Book a conversation
-            </Link>
+            <div className="flex flex-col gap-3">
+              <BookCallLink
+                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+                placement="pricing_bottom_cta"
+              >
+                Book a free call
+              </BookCallLink>
+              <Link href="/#contact" className="text-center text-sm font-bold text-white/80 hover:text-white">
+                Or send a message
+              </Link>
+            </div>
           </div>
 
           <div className="mt-16 text-center">
             <h2 className="font-display text-3xl font-bold text-text-primary">Still deciding?</h2>
             <p className="mx-auto mt-3 max-w-xl text-text-secondary">Start with Local Business Launch, add Local Growth when it helps, book a Website Tune-Up, or tell us what your business needs.</p>
-            <Link href="/#contact" className="btn-primary mt-7">Book a free conversation</Link>
+            <div className="mt-7 flex flex-col items-center gap-3">
+              <BookCallLink className="btn-primary" placement="pricing_still_deciding">
+                Book a free call
+              </BookCallLink>
+              <Link href="/#contact" className="text-sm font-bold text-text-secondary hover:text-accent">
+                Or send a message
+              </Link>
+            </div>
           </div>
         </div>
       </section>

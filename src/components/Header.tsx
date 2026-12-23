@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { siteConfig } from '@/config/site'
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BookCallLink from '@/components/BookCallLink'
 import BrandMark from '@/components/BrandMark'
 
 export default function Header() {
@@ -45,15 +45,12 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <TrackedOfferLink
-            href="/ai-education"
+          <BookCallLink
             className="btn-primary min-h-10 px-5"
-            offerId="ai_education_overview"
-            offerName="AI Education"
             placement="desktop_header"
           >
-            Explore AI Workshops
-          </TrackedOfferLink>
+            Book a free call
+          </BookCallLink>
         </div>
 
         <button
@@ -85,15 +82,12 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <TrackedOfferLink
-              href="/ai-education"
+            <BookCallLink
               className="btn-primary mt-5"
-              offerId="ai_education_overview"
-              offerName="AI Education"
               placement="mobile_menu"
             >
-              Explore AI Workshops
-            </TrackedOfferLink>
+              Book a free call
+            </BookCallLink>
           </nav>
         </div>
       )}

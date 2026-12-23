@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import BookCallLink from '@/components/BookCallLink'
 
 export default function Hero() {
   return (
@@ -15,12 +16,18 @@ export default function Hero() {
             Practical AI education, business process audits, and custom solutions that help small businesses make better use of technology.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/ai-education" className="btn-primary w-full sm:w-auto">
-              Explore AI Education
+            <BookCallLink className="btn-primary w-full sm:w-auto" placement="homepage_hero">
+              Book a free call
               <span aria-hidden="true" className="ml-2">↗</span>
-            </Link>
-            <Link href="/automations" className="btn-secondary w-full sm:w-auto">Explore Business Audits →</Link>
+            </BookCallLink>
+            <Link href="/ai-education" className="btn-secondary w-full sm:w-auto">Explore AI Education →</Link>
           </div>
+          <p className="mt-4 text-sm text-text-muted">
+            Prefer to write first?{' '}
+            <Link href="/#contact" className="font-bold text-text-primary hover:text-accent">
+              Or send a message
+            </Link>
+          </p>
           <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line pt-6 text-sm font-semibold text-text-secondary sm:flex sm:flex-wrap sm:gap-x-8">
             <span>Lead routing</span>
             <span>CRM workflows</span>

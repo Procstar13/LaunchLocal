@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import BookCallLink from '@/components/BookCallLink'
+import OfferCtas from '@/components/OfferCtas'
 import TrackedOfferLink from '@/components/TrackedOfferLink'
 
 const stages = [
@@ -67,15 +69,27 @@ export default function Benefits() {
                   </li>
                 ))}
               </ul>
-              <TrackedOfferLink
-                href={stage.href}
-                className="btn-primary mt-8"
-                offerId={stage.offerId}
-                offerName={stage.offerName}
-                placement="homepage_offer_card"
-              >
-                {stage.cta}
-              </TrackedOfferLink>
+              <div className="mt-8">
+                <OfferCtas
+                  contactHref={stage.href.startsWith('/?') ? stage.href : '/#contact'}
+                  placement="homepage_offer_card"
+                  offerId={stage.offerId}
+                  offerName={stage.offerName}
+                  extra={
+                    stage.href === '/ai-education' ? (
+                      <TrackedOfferLink
+                        href={stage.href}
+                        className="btn-secondary"
+                        offerId={stage.offerId}
+                        offerName={stage.offerName}
+                        placement="homepage_offer_card_explore"
+                      >
+                        {stage.cta}
+                      </TrackedOfferLink>
+                    ) : null
+                  }
+                />
+              </div>
             </article>
           ))}
         </div>
@@ -84,7 +98,12 @@ export default function Benefits() {
             <h3 className="font-display text-xl font-bold text-text-primary">Not sure where to begin?</h3>
             <p className="mt-2 text-sm leading-6 text-text-secondary">Try our free Business Systems Snapshot to organize your challenges. It is not a substitute for the paid process audit.</p>
           </div>
-          <Link href="/business-audit" className="btn-secondary shrink-0">Take the free Snapshot</Link>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <BookCallLink className="btn-primary shrink-0" placement="homepage_unsure">
+              Book a free call
+            </BookCallLink>
+            <Link href="/business-audit" className="btn-secondary shrink-0">Take the free Snapshot</Link>
+          </div>
         </div>
         <p className="mt-8 text-sm leading-6 text-text-muted">
           Need a website built for you instead? <Link href="/pricing" className="font-bold text-text-primary hover:text-accent">Explore website services</Link>, including Local Business Launch starting at $999.

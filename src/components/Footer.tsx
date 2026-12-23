@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { siteConfig } from '@/config/site'
-import TrackedOfferLink from '@/components/TrackedOfferLink'
+import BookCallLink from '@/components/BookCallLink'
 import BrandMark from '@/components/BrandMark'
 
 export default function Footer() {
@@ -26,21 +26,22 @@ export default function Footer() {
               <Link href="/pricing" className="hover:text-text-primary">Website services</Link>
               <Link href="/ai-education" className="hover:text-text-primary">AI Education</Link>
               <Link href="/website-tune-up" className="hover:text-text-primary">Website Tune-Up</Link>
+              <Link href="/book" className="hover:text-text-primary">Book a call</Link>
             </nav>
           </div>
 
           <div>
             <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-text-muted">Start here</h2>
-            <p className="mt-4 text-sm leading-6 text-text-secondary">Start with a hands-on AI session, or explore an audit if you already have a workflow to improve.</p>
-            <TrackedOfferLink
-              href="/ai-education"
+            <p className="mt-4 text-sm leading-6 text-text-secondary">Book a free discovery call, or send a message if you would rather write first.</p>
+            <BookCallLink
               className="mt-4 inline-flex border-b border-text-primary pb-1 text-sm font-bold text-text-primary hover:text-accent"
-              offerId="ai_education_overview"
-              offerName="AI Education"
               placement="footer_start_here"
             >
-              Explore AI Workshops
-            </TrackedOfferLink>
+              Book a free call
+            </BookCallLink>
+            <Link href="/#contact" className="mt-3 block text-sm font-semibold text-text-secondary hover:text-text-primary">
+              Or send a message
+            </Link>
           </div>
         </div>
 

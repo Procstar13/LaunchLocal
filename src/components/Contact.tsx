@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import BookCallLink from '@/components/BookCallLink'
 import { getOfferAnalytics, trackLeadGenerated } from '@/lib/analytics'
 
 const offeringOptions = [
@@ -239,12 +241,17 @@ export default function Contact() {
               <p className="text-text-secondary mb-8">
                 Thanks for reaching out. We&apos;ll respond within one business day to discuss what your business needs.
               </p>
-              <button
-                onClick={() => setIsSubmitted(false)}
-                className="btn-primary"
-              >
-                Send Another Message
-              </button>
+              <div className="flex flex-col items-center gap-3">
+                <BookCallLink className="btn-primary" placement="contact_success">
+                  Book a free call
+                </BookCallLink>
+                <button
+                  onClick={() => setIsSubmitted(false)}
+                  className="text-sm font-bold text-text-secondary hover:text-accent"
+                >
+                  Send Another Message
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -258,10 +265,22 @@ export default function Contact() {
         <div>
           <div className="eyebrow text-blue-100 before:bg-blue-100">Start a conversation</div>
           <h2 className="font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl">
-            What would you like to learn or improve?
+            Book a free discovery call.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-8 text-white/75">
-            Ask about an AI workshop, request a process audit, or discuss a custom implementation. Tell us a little about your goals and we&apos;ll follow up about the next step.
+            Pick a 30-minute time that works for you. We&apos;ll talk through what you want to learn or improve, then recommend a practical next step.
+          </p>
+          <BookCallLink
+            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-accent hover:bg-blue-50"
+            placement="homepage_contact"
+          >
+            Book a free call
+          </BookCallLink>
+          <p className="mt-4 text-sm text-white/70">
+            Prefer to see times on this site?{' '}
+            <Link href="/book" className="font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              Open the booking calendar
+            </Link>
           </p>
           <div className="mt-10 border-t border-white/20 pt-6 text-sm leading-7 text-white/70">
             <p>No hard sell.</p>
@@ -272,6 +291,7 @@ export default function Contact() {
 
         <div className="min-w-0">
           <div className="rounded-xl bg-background p-6 shadow-[0_30px_70px_rgba(30,64,175,0.25)] sm:p-10">
+            <p className="mb-6 text-sm font-bold uppercase tracking-[0.16em] text-text-muted">Or send a message</p>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name Field */}
               <div>
