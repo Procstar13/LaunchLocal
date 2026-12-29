@@ -17,8 +17,13 @@ export default function PrivacyPolicy() {
           
           <div className="prose prose-lg max-w-none text-text-secondary font-inter">
             <p className="text-sm text-text-muted mb-8">
-              Last updated: October 20, 2026
+              Last updated: December 29, 2026
             </p>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-text-primary font-poppins mb-4">Newsletter</h2>
+              <p>If you subscribe to The Lever, we collect the email address and any optional details you submit on the sign-up form. We use Kit to store subscriber information and send the newsletter. You can unsubscribe at any time using the link in each email.</p>
+            </section>
 
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-text-primary font-poppins mb-4">Business Systems Snapshot</h2>
@@ -35,6 +40,7 @@ export default function PrivacyPolicy() {
               </p>
               <ul className="list-disc pl-6 mt-4">
                 <li>Contact us through our website or email</li>
+                <li>Subscribe to The Lever newsletter</li>
                 <li>Book a discovery call through our Google Calendar booking page</li>
                 <li>Request a quote or consultation</li>
                 <li>Engage with our services</li>
@@ -99,7 +105,7 @@ export default function PrivacyPolicy() {
                 6. Third-Party Services
               </h2>
               <p>
-                Our website may contain links to third-party websites or services, including Google Calendar for booking a discovery call. We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies before providing any personal information.
+                Our website may contain links to third-party websites or services, including Google Calendar for booking a discovery call and Kit for newsletter delivery. We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies before providing any personal information.
               </p>
             </section>
 

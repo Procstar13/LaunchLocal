@@ -78,4 +78,11 @@
   .card {
     @apply rounded-xl border border-line bg-white p-6 shadow-sm;
   }
+
+  .kit-form-embed,
+  .kit-form-embed .formkit-form,
+  .kit-form-embed form {
+    width: 100%;
+    max-width: 100%;
+  }
 }

@@ -20,6 +20,7 @@ export default function Header() {
     { href: '/#services', label: 'Our approach' },
     { href: '/automations', label: 'Audits & Automation' },
     { href: '/pricing', label: 'Web services' },
+    { href: '/newsletter', label: 'Newsletter' },
   ]
 
   return (
@@ -32,7 +33,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary navigation">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -44,7 +45,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <BookCallLink
             className="btn-primary min-h-10 px-5"
             placement="desktop_header"
@@ -56,7 +57,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen((open) => !open)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-line text-text-primary md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-line text-text-primary lg:hidden"
           aria-label="Toggle navigation"
           aria-expanded={isMobileMenuOpen}
         >
@@ -71,7 +72,7 @@ export default function Header() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="border-t border-line bg-background md:hidden">
+        <div className="border-t border-line bg-background lg:hidden">
           <nav className="page-shell flex flex-col py-5" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link
