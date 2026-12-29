@@ -68,7 +68,7 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
     <div className={className}>
       <div
         ref={containerRef}
-        className="kit-form-embed min-h-[12rem]"
+        className={`kit-form-embed ${status === 'loading' ? 'min-h-[12rem]' : ''}`}
         aria-live="polite"
       />
       {status === 'loading' && (

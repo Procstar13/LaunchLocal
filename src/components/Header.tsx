@@ -10,6 +10,7 @@ import BrandMark from '@/components/BrandMark'
 export default function Header() {
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const isNewsletter = pathname === '/newsletter'
 
   useEffect(() => {
     setIsMobileMenuOpen(false)
@@ -46,12 +47,14 @@ export default function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <BookCallLink
-            className="btn-primary min-h-10 px-5"
-            placement="desktop_header"
-          >
-            Book a free call
-          </BookCallLink>
+          {!isNewsletter && (
+            <BookCallLink
+              className="btn-primary min-h-10 px-5"
+              placement="desktop_header"
+            >
+              Book a free call
+            </BookCallLink>
+          )}
         </div>
 
         <button
@@ -83,12 +86,14 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <BookCallLink
-              className="btn-primary mt-5"
-              placement="mobile_menu"
-            >
-              Book a free call
-            </BookCallLink>
+            {!isNewsletter && (
+              <BookCallLink
+                className="btn-primary mt-5"
+                placement="mobile_menu"
+              >
+                Book a free call
+              </BookCallLink>
+            )}
           </nav>
         </div>
       )}

@@ -35,11 +35,11 @@ const benefits = [
 export default function NewsletterPage() {
   return (
     <div>
-      <section className="border-b border-line bg-background py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-line bg-background py-10 sm:py-16 lg:py-20">
         <div className="page-shell grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="min-w-0">
             <div className="eyebrow">Newsletter</div>
-            <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.045em] text-text-primary sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl font-display text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-text-primary sm:text-5xl lg:text-6xl">
               The Lever: practical AI for small businesses, one useful idea at a time.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl sm:leading-9">
