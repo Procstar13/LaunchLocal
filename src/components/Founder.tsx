@@ -1,39 +1,27 @@
 import Image from 'next/image'
-import {
-  founderProfile,
-  proofPlaceholders,
-  showProofPlaceholders,
-  testimonials,
-} from '@/data/proof'
+import { founderProfile, testimonials } from '@/data/proof'
 
 export default function Founder() {
-  const photoSrc = founderProfile.photoSrc
-  const bio = founderProfile.bio
-  const showPhotoPlaceholder = !photoSrc && showProofPlaceholders
-  const showBioPlaceholder = !bio && showProofPlaceholders
-
   return (
     <section id="about" className="bg-background section-pad">
       <div className="page-shell">
-        <div className={`grid gap-6 ${photoSrc || showPhotoPlaceholder ? 'lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-12' : ''}`}>
-          <div>
-            <div className="eyebrow">Meet Zach</div>
-            <h2 className="section-title">A local partner for Gilbert and Phoenix businesses.</h2>
-            {photoSrc ? (
-              <div className="relative mt-4 h-40 w-40 overflow-hidden rounded-xl border border-line bg-section-bg lg:aspect-[4/5] lg:h-auto lg:w-full lg:max-w-sm">
-                <Image src={photoSrc} alt={founderProfile.photoAlt} fill className="object-cover" sizes="(min-width: 1024px) 320px, 160px" />
-              </div>
-            ) : showPhotoPlaceholder ? (
-              <div className="mt-4 flex h-40 w-40 items-center justify-center rounded-xl border border-dashed border-text-muted bg-section-bg p-4 text-center">
-                <p className="text-sm font-semibold leading-6 text-text-secondary">
-                  {proofPlaceholders.photo}
-                </p>
-              </div>
-            ) : null}
+        <div className="eyebrow">Meet Zach</div>
+        <h2 className="section-title">A local partner for Gilbert and Phoenix businesses.</h2>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-8">
+          <div className="min-w-0">
+            <Image
+              src={founderProfile.photoSrc}
+              alt={founderProfile.photoAlt}
+              width={1600}
+              height={1200}
+              sizes="(min-width: 1024px) 42vw, calc(100vw - 40px)"
+              className="h-auto w-full rounded-xl"
+            />
           </div>
-          <div>
-            <p className="section-copy">
-              LeverVantage is based in Gilbert and works with businesses across the Phoenix area. Zach helps owners learn AI, look closely at how work actually happens, and put practical systems in place.
+          <div className="min-w-0">
+            <p className="text-base leading-6 text-text-secondary lg:text-lg lg:leading-7">
+              {founderProfile.bio}
             </p>
             <blockquote className="mt-4 border-l-4 border-accent-strong pl-4">
               <p className="font-display text-xl font-bold leading-8 text-text-primary">
@@ -41,13 +29,6 @@ export default function Founder() {
               </p>
               <footer className="mt-3 text-sm font-semibold text-text-secondary">Zach, founder of LeverVantage</footer>
             </blockquote>
-            {bio ? (
-              <p className="mt-4 text-base leading-6 text-text-secondary">{bio}</p>
-            ) : showBioPlaceholder ? (
-              <p className="mt-4 rounded-xl border border-dashed border-text-muted bg-section-bg p-4 text-sm font-semibold leading-6 text-text-secondary">
-                {proofPlaceholders.bio}
-              </p>
-            ) : null}
           </div>
         </div>
 

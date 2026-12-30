@@ -13,19 +13,19 @@ const getPricingOffer = (shortName: string): OfferAnalytics =>
 
 const homepageSummaries = [
   {
-    name: 'Local Business Launch',
+    name: pricingTiers[0].name,
     summary: 'A professional site built to get found online.',
-    price: 'Starting at $999',
+    price: pricingTiers[0].priceDisplay,
   },
   {
-    name: 'Local Growth',
+    name: pricingTiers[1].name,
     summary: 'Ongoing website, Google, and visibility care.',
-    price: 'Custom pricing',
+    price: pricingTiers[1].priceDisplay,
   },
   {
     name: websiteTuneUp.name,
     summary: 'Audit and repair your current website.',
-    price: `$${websiteTuneUp.price} starting`,
+    price: `Starting at $${websiteTuneUp.price}`,
   },
 ]
 
@@ -39,12 +39,12 @@ export default function Pricing({ compact = false }: { compact?: boolean }) {
             <h2 className="section-title">Website services</h2>
           </div>
 
-          <div className="mt-3 divide-y divide-line border-y border-line">
+          <div className="mt-4 divide-y divide-line border-y border-line">
             {homepageSummaries.map((offer) => (
               <div key={offer.name} className="py-2">
-                <div className="flex items-baseline justify-between gap-3">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                   <h3 className="font-display text-xl font-semibold leading-7 text-text-primary">{offer.name}</h3>
-                  <p className="shrink-0 font-display text-base font-bold tabular-nums text-text-primary">
+                  <p className="font-display text-base font-bold tabular-nums text-text-primary sm:shrink-0">
                     {offer.price}
                   </p>
                 </div>
@@ -53,7 +53,9 @@ export default function Pricing({ compact = false }: { compact?: boolean }) {
             ))}
           </div>
 
-          <p className="mt-3 text-sm font-semibold text-accent-strong">{veteranDiscountNote}.</p>
+          <p className="mt-3 text-sm font-semibold text-accent-strong">
+            {veteranDiscountNote} on Local Business Launch and Local Growth.
+          </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Link href="/pricing" className="btn-secondary">
@@ -141,12 +143,9 @@ export default function Pricing({ compact = false }: { compact?: boolean }) {
             <p className="mt-3 text-sm leading-6 text-text-muted">{websiteTuneUp.setupNote}.</p>
           </div>
           <div className="flex flex-col gap-4 lg:items-end">
-            <div className="flex items-end gap-2">
-              <span className="font-display text-3xl font-bold tabular-nums tracking-tight text-text-primary">
-                ${websiteTuneUp.price}
-              </span>
-              <span className="pb-1 text-sm font-semibold text-text-muted">{websiteTuneUp.priceLabel}</span>
-            </div>
+            <p className="font-display text-3xl font-bold tabular-nums tracking-tight text-text-primary">
+              Starting at ${websiteTuneUp.price}
+            </p>
             <div className="flex w-full flex-col gap-3 lg:items-end">
               <OfferCtas
                 contactHref={`/?plan=${encodeURIComponent(websiteTuneUp.shortName)}#contact`}

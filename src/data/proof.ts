@@ -6,25 +6,16 @@ export type Testimonial = {
 }
 
 export type FounderProfile = {
-  photoSrc: string | null
+  photoSrc: string
   photoAlt: string
-  bio: string | null
+  bio: string
 }
 
 /** Add approved customer quotes here. The proof subsection renders only when this array has items. */
 export const testimonials: Testimonial[] = []
 
 export const founderProfile: FounderProfile = {
-  photoSrc: null,
-  photoAlt: 'Zach, founder of LeverVantage',
-  bio: null,
+  photoSrc: '/images/zach-family-4x3.jpg',
+  photoAlt: 'Zach Proctor with his family at home in Gilbert, Arizona.',
+  bio: "I'm Zach, a project manager here in Gilbert. Over the past 18 months I've used AI to take the busywork out of my own job and streamline processes across my company, so people can spend more time on the work that matters. Now I help local businesses do the same, without losing what makes them human.",
 }
-
-/** Off by default. Preview-only photo and bio placeholders never render in production. */
-export const showProofPlaceholders =
-  process.env.NEXT_PUBLIC_SHOW_PROOF_PLACEHOLDERS === 'true'
-
-export const proofPlaceholders = {
-  photo: '[Placeholder: real photo of Zach goes here]',
-  bio: '[Placeholder: Zach\'s fuller founder bio goes here]',
-} as const

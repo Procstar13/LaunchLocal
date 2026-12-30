@@ -8,7 +8,6 @@ export type PricingTier = {
   featured?: boolean
   setupNote?: string
   features: string[]
-  homepageFeatures: string[]
 }
 
 export const pricingTiers: PricingTier[] = [
@@ -29,12 +28,6 @@ export const pricingTiers: PricingTier[] = [
       'Google Search Console setup and indexing',
       'Domain connection and website launch',
       '90 days of minor website updates',
-      'You own your website. No required monthly marketing plan',
-    ],
-    homepageFeatures: [
-      'Custom 4–10 page mobile-responsive website',
-      'Contact and quote forms with lead notifications',
-      'Google Business Profile setup, cleanup, and optimization',
       'You own your website. No required monthly marketing plan',
     ],
   },
@@ -60,12 +53,6 @@ export const pricingTiers: PricingTier[] = [
       'Monthly performance reporting',
       'Unlimited minor changes per month',
       'Ongoing recommendations to improve local visibility and lead generation',
-    ],
-    homepageFeatures: [
-      'Everything in Local Business Launch, plus:',
-      'Website hosting, maintenance, backups, and security',
-      'Ongoing local SEO and Google Business Profile management',
-      'Monthly performance reporting',
     ],
   },
 ]
@@ -97,7 +84,6 @@ export const websiteTuneUp = {
   description:
     'Already have a website? We audit it, repair what is broken, and make sure leads actually reach you.',
   price: 349,
-  priceLabel: 'starting',
   setupNote: 'Larger repairs quoted after the audit',
   href: '/website-tune-up',
   cta: 'See the Tune-Up',
@@ -108,12 +94,6 @@ export const websiteTuneUp = {
     'Mobile cleanup so the site works on phones',
     'Basic SEO and indexing',
     'Analytics and conversion tracking',
-    'Verify that leads actually reach the business',
-  ],
-  homepageFeatures: [
-    'Audit of your existing website',
-    'Repair broken pages, forms, and links',
-    'Mobile cleanup so the site works on phones',
     'Verify that leads actually reach the business',
   ],
 }

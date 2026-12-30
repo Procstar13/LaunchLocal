@@ -17,7 +17,7 @@ export default function PricingPage() {
       <Pricing />
       <Work />
 
-      <section className="bg-background py-24 sm:py-32">
+      <section className="bg-section-bg py-24 sm:py-32">
         <div className="page-shell">
           <div className="eyebrow">Plan details</div>
           <h1 className="section-title">Website services tailored to your business.</h1>

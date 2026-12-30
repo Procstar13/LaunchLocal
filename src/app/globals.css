@@ -29,6 +29,12 @@
     @apply bg-accent-strong text-white;
   }
 
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+
   :focus-visible {
     @apply outline-none ring-2 ring-accent-strong ring-offset-2 ring-offset-background;
   }

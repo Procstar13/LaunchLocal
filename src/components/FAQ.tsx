@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: 'Will automation remove people from the process?',
-    answer: 'The goal is to grow the business and keep people at the center, not just cut headcount. Good automation handles predictable steps, routes information, and prompts action. We define where a person should review, approve, or take over before the workflow is built.',
+    answer: 'The goal is to grow the business and keep people at the center, not just reduce headcount. Good automation handles predictable steps, routes information, and prompts action. We define where a person should review, approve, or take over before the workflow is built.',
   },
   {
     question: 'How quickly can we get started?',
@@ -41,7 +41,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-section-bg section-pad">
+    <section id="faq" className="bg-background section-pad">
       <div className="page-shell grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
         <div>
           <div className="eyebrow">Common questions</div>
