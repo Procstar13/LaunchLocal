@@ -226,12 +226,12 @@ export default function Contact() {
 
   if (isSubmitted) {
     return (
-      <section id="contact" className="bg-section-bg py-24">
+      <section id="contact" className="bg-section-bg section-pad">
         <div className="page-shell">
           <div className="max-w-2xl mx-auto text-center">
             <div className="rounded-xl border border-line bg-white p-8 shadow-sm sm:p-12">
               <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
-                <svg className="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-8 h-8 text-accent-strong" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
@@ -247,7 +247,7 @@ export default function Contact() {
                 </BookCallLink>
                 <button
                   onClick={() => setIsSubmitted(false)}
-                  className="text-sm font-bold text-text-secondary hover:text-accent"
+                  className="text-sm font-bold text-text-secondary hover:text-accent-strong"
                 >
                   Send Another Message
                 </button>
@@ -260,38 +260,39 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-accent py-24 sm:py-32">
-      <div className="page-shell grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+    <section id="contact" className="bg-accent-strong section-pad">
+      <div className="page-shell grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
         <div>
-          <div className="eyebrow text-blue-100 before:bg-blue-100">Start a conversation</div>
-          <h2 className="font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl">
+          <div className="eyebrow text-white before:bg-white">Start a conversation</div>
+          <h2 className="font-display text-3xl font-bold leading-[1.08] text-white sm:text-4xl lg:text-5xl">
             Book a free discovery call.
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-8 text-white/75">
+          <p className="mt-5 max-w-md text-lg leading-7 text-white">
             Pick a 30-minute time that works for you. We&apos;ll talk through what you want to learn or improve, then recommend a practical next step.
           </p>
           <BookCallLink
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-accent hover:bg-blue-50"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-6 py-3 text-base font-bold text-accent-strong hover:bg-accent-soft"
             placement="homepage_contact"
           >
             Book a free call
           </BookCallLink>
-          <p className="mt-4 text-sm text-white/70">
+          <p className="mt-4 text-sm text-white">
             Prefer to see times on this site?{' '}
-            <Link href="/book" className="font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            <Link href="/book" className="font-bold text-white underline decoration-white/70 underline-offset-4 hover:decoration-white">
               Open the booking calendar
             </Link>
           </p>
-          <div className="mt-10 border-t border-white/20 pt-6 text-sm leading-7 text-white/70">
+          <div className="mt-8 border-t border-white/30 pt-5 text-sm leading-7 text-white">
             <p>No hard sell.</p>
             <p>No technical homework.</p>
             <p>No commitment from the first conversation.</p>
+            <p className="mt-3">Serving Gilbert, Phoenix, and nearby Arizona businesses.</p>
           </div>
         </div>
 
         <div className="min-w-0">
-          <div className="rounded-xl bg-background p-6 shadow-[0_30px_70px_rgba(30,64,175,0.25)] sm:p-10">
-            <p className="mb-6 text-sm font-bold uppercase tracking-[0.16em] text-text-muted">Or send a message</p>
+          <div className="rounded-xl bg-background p-6 shadow-[0_30px_70px_rgba(30,64,175,0.25)] sm:p-8">
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-text-muted">Send a message</p>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name Field */}
               <div>
@@ -307,7 +308,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.name 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Enter your full name"
                 />
@@ -330,7 +331,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.email 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Enter your email address"
                 />
@@ -353,7 +354,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.businessName 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Enter your business name"
                 />
@@ -375,7 +376,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.offering
                       ? 'border-red-500 focus:ring-red-500'
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                 >
                   <option value="">Choose an offer</option>
@@ -402,7 +403,7 @@ export default function Contact() {
                   className={`w-full resize-none rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.message 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Tell us what you would like to learn, improve, or build."
                 />

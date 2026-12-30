@@ -9,11 +9,11 @@ import { siteConfig } from '@/config/site'
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | AI Education, Audits & Automation`,
+    default: `${siteConfig.name} | AI Education & Implementation in Gilbert, AZ`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: 'Practical AI education, business process audits, and custom automation for small businesses.',
-  keywords: 'business automation Arizona, workflow automation, CRM integration, lead follow-up automation, service business systems',
+  description: 'Practical AI education, business process audits, and implementation for Gilbert and Phoenix businesses. AI should help your team serve customers better and grow.',
+  keywords: 'AI education Gilbert AZ, AI implementation Phoenix, business process audit Arizona, small business AI training, workflow automation',
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: `${siteConfig.name} | AI Education, Audits & Automation`,
-    description: 'Connect your business systems and automate the repetitive work between leads, teams, and customers.',
+    title: `${siteConfig.name} | AI Education & Implementation in Gilbert, AZ`,
+    description: 'Practical AI education, audits, and implementation for Gilbert and Phoenix businesses. Keep people at the center while the business grows.',
     type: 'website',
     locale: 'en_US',
     url: siteConfig.url,
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: `${siteConfig.name} | AI Education, Audits & Automation`,
-    description: 'Practical workflow automation and system integration for service businesses.',
+    title: `${siteConfig.name} | AI Education & Implementation in Gilbert, AZ`,
+    description: 'Practical AI education, audits, and implementation for Gilbert and Phoenix businesses.',
   },
   other: {
     'theme-color': '#ffffff',
@@ -52,6 +52,30 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-background text-text-primary antialiased min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'ProfessionalService',
+              name: siteConfig.name,
+              url: siteConfig.url,
+              description:
+                'Practical AI education, business process audits, and implementation for Gilbert and Phoenix businesses.',
+              areaServed: [
+                { '@type': 'City', name: 'Gilbert', containedInPlace: { '@type': 'State', name: 'Arizona' } },
+                { '@type': 'City', name: 'Phoenix', containedInPlace: { '@type': 'State', name: 'Arizona' } },
+                { '@type': 'AdministrativeArea', name: 'Phoenix metropolitan area' },
+              ],
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Gilbert',
+                addressRegion: 'AZ',
+                addressCountry: 'US',
+              },
+            }),
+          }}
+        />
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">

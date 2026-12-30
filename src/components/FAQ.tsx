@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: 'Will automation remove people from the process?',
-    answer: 'Not where judgment is useful. Good automation handles predictable steps, routes information, and prompts action. We define where a person should review, approve, or take over before the workflow is built.',
+    answer: 'The goal is to grow the business and keep people at the center, not just reduce headcount. Good automation handles predictable steps, routes information, and prompts action. We define where a person should review, approve, or take over before the workflow is built.',
   },
   {
     question: 'How quickly can we get started?',
@@ -41,12 +41,12 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-background py-24 sm:py-32">
-      <div className="page-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+    <section id="faq" className="bg-background section-pad">
+      <div className="page-shell grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
         <div>
           <div className="eyebrow">Common questions</div>
           <h2 className="section-title">Straight answers before you commit.</h2>
-          <p className="mt-6 max-w-sm leading-7 text-text-secondary">
+          <p className="mt-5 max-w-sm text-base leading-6 text-text-secondary">
             If your question is not here, book a free call or send it our way. A useful first conversation should feel clear, not salesy.
           </p>
         </div>
@@ -59,13 +59,13 @@ export default function FAQ() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                  className="flex w-full items-center justify-between gap-6 py-4 text-left"
                   aria-expanded={isOpen}
                 >
                   <span className="font-display text-lg font-bold text-text-primary sm:text-xl">{faq.question}</span>
-                  <span className="text-2xl font-light text-accent" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                  <span className="text-2xl font-light text-accent-strong" aria-hidden="true">{isOpen ? '−' : '+'}</span>
                 </button>
-                {isOpen && <p className="max-w-2xl pb-7 leading-7 text-text-secondary">{faq.answer}</p>}
+                {isOpen && <p className="max-w-2xl pb-5 text-base leading-6 text-text-secondary">{faq.answer}</p>}
               </div>
             )
           })}

@@ -226,7 +226,7 @@ export async function POST(request: NextRequest) {
       subject: `New ${sanitizedOffering} inquiry from ${sanitizedBusinessName}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #3b82f6;">New Contact Form Submission</h2>
+          <h2 style="color: #2563eb;">New Contact Form Submission</h2>
           <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p><strong>Name:</strong> ${sanitizedName}</p>
             <p><strong>Email:</strong> ${sanitizedEmail}</p>
@@ -240,7 +240,7 @@ export async function POST(request: NextRequest) {
           </p>
         </div>
       `,
-      replyTo: sanitizedEmail
+      reply_to: sanitizedEmail
     }
 
     let resendResponse

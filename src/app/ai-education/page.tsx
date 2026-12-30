@@ -75,7 +75,7 @@ export default function AIEducationPage() {
           <p className="mt-7 max-w-2xl text-xl leading-8 text-white/70">No hype or technical background required. Hands-on education for business owners who want to understand the tools and put them to work.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <BookCallLink
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+              className="btn-primary"
               placement="ai_education_hero"
               offerId="ai_education_overview"
               offerName="AI Education"
@@ -99,12 +99,12 @@ export default function AIEducationPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {individualSessions.map((session) => (
               <article key={session.title} className="flex flex-col rounded-xl border border-line bg-white p-8 shadow-sm">
-                <p className="text-sm font-bold text-accent">{session.duration}</p>
+                <p className="text-sm font-bold text-accent-strong">{session.duration}</p>
                 <h3 className="mt-4 font-display text-3xl font-bold text-text-primary">{session.title}</h3>
                 <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">{session.price}</p>
                 <p className="mt-5 leading-7 text-text-secondary">{session.description}</p>
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-6 text-text-secondary">
-                  {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent">✓</span>{outcome}</li>)}
+                  {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent-strong">✓</span>{outcome}</li>)}
                 </ul>
                 <div className="mt-8">
                   <OfferCtas
@@ -127,12 +127,12 @@ export default function AIEducationPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {businessSessions.map((session) => (
               <article key={session.title} className="flex flex-col rounded-xl border border-line bg-white p-8 shadow-sm">
-                <p className="text-sm font-bold text-accent">{session.duration}</p>
+                <p className="text-sm font-bold text-accent-strong">{session.duration}</p>
                 <h3 className="mt-4 font-display text-3xl font-bold text-text-primary">{session.title}</h3>
                 <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">{session.price}</p>
                 <p className="mt-5 leading-7 text-text-secondary">{session.description}</p>
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-6 text-text-secondary">
-                  {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent">✓</span>{outcome}</li>)}
+                  {session.outcomes.map((outcome) => <li key={outcome} className="flex gap-3"><span className="text-accent-strong">✓</span>{outcome}</li>)}
                 </ul>
                 <div className="mt-8">
                   <OfferCtas
@@ -158,12 +158,12 @@ export default function AIEducationPage() {
           </div>
           <div className="mt-10 grid overflow-hidden rounded-xl border border-line lg:grid-cols-2">
             <article className="bg-background p-7 sm:p-10">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Training</p>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent-strong">Training</p>
               <h3 className="mt-3 font-display text-3xl font-bold text-text-primary">Your team runs the process.</h3>
               <ul className="mt-6 space-y-4 text-sm leading-6 text-text-secondary">
-                <li className="flex gap-3"><span className="text-accent">✓</span>Prompts, templates, and operating guides</li>
-                <li className="flex gap-3"><span className="text-accent">✓</span>Practice using your real business tasks</li>
-                <li className="flex gap-3"><span className="text-accent">✓</span>Your team owns and maintains the process</li>
+                <li className="flex gap-3"><span className="text-accent-strong">✓</span>Prompts, templates, and operating guides</li>
+                <li className="flex gap-3"><span className="text-accent-strong">✓</span>Practice using your real business tasks</li>
+                <li className="flex gap-3"><span className="text-accent-strong">✓</span>Your team owns and maintains the process</li>
               </ul>
             </article>
             <article className="border-t border-line bg-text-primary p-7 text-white sm:p-10 lg:border-l lg:border-t-0">

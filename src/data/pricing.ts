@@ -84,7 +84,6 @@ export const websiteTuneUp = {
   description:
     'Already have a website? We audit it, repair what is broken, and make sure leads actually reach you.',
   price: 349,
-  priceLabel: 'starting',
   setupNote: 'Larger repairs quoted after the audit',
   href: '/website-tune-up',
   cta: 'See the Tune-Up',
