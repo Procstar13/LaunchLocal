@@ -71,7 +71,7 @@ export default function WebsiteTuneUpPage() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <BookCallLink
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+              className="btn-primary"
               placement="website_tune_up_hero"
               offerId="website_tune_up"
               offerName="Website Tune-Up"
@@ -187,7 +187,7 @@ export default function WebsiteTuneUpPage() {
             </div>
             <div className="flex flex-col gap-3">
               <BookCallLink
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+                className="btn-primary"
                 placement="website_tune_up_bottom_cta"
                 offerId="website_tune_up"
                 offerName="Website Tune-Up"

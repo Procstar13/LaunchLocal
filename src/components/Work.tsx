@@ -44,20 +44,20 @@ export default function Work() {
   }
 
   return (
-    <section className="bg-background py-24 sm:py-32">
+    <section className="bg-background py-10 sm:py-14">
       <div className="page-shell">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <div className="eyebrow">Supporting web work</div>
             <h2 className="section-title">A connected system still needs a clear front door.</h2>
           </div>
-          <p className="max-w-sm text-base leading-7 text-text-secondary">
-            We also build practical websites and directories that capture the information your workflows need. These are selected web builds—not automation case studies.
+          <p className="max-w-sm text-base leading-6 text-text-secondary">
+            We also build practical websites and directories for Gilbert and Phoenix businesses. These are selected web builds—not automation case studies.
           </p>
         </div>
 
         <div
-          className="relative mt-12 min-w-0"
+          className="relative mt-8 min-w-0"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -92,7 +92,7 @@ export default function Work() {
               <button
                 type="button"
                 onClick={() => goTo(current - 1)}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-line text-text-primary hover:border-accent hover:text-accent"
+                className="grid h-11 w-11 place-items-center rounded-lg border border-line text-text-primary hover:border-accent-strong hover:text-accent-strong"
                 aria-label="Previous project"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -107,7 +107,7 @@ export default function Work() {
                     type="button"
                     onClick={() => goTo(index)}
                     className={`h-2.5 rounded-full transition-all ${
-                      current === index ? 'w-7 bg-accent' : 'w-2.5 bg-line hover:bg-text-muted'
+                      current === index ? 'w-7 bg-accent-strong' : 'w-2.5 bg-line hover:bg-text-muted'
                     }`}
                     aria-label={`Show ${project.title}`}
                     aria-current={current === index}
@@ -118,7 +118,7 @@ export default function Work() {
               <button
                 type="button"
                 onClick={() => goTo(current + 1)}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-line text-text-primary hover:border-accent hover:text-accent"
+                className="grid h-11 w-11 place-items-center rounded-lg border border-line text-text-primary hover:border-accent-strong hover:text-accent-strong"
                 aria-label="Next project"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

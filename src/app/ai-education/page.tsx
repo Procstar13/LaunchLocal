@@ -75,7 +75,7 @@ export default function AIEducationPage() {
           <p className="mt-7 max-w-2xl text-xl leading-8 text-white/70">No hype or technical background required. Hands-on education for business owners who want to understand the tools and put them to work.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <BookCallLink
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+              className="btn-primary"
               placement="ai_education_hero"
               offerId="ai_education_overview"
               offerName="AI Education"

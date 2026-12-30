@@ -61,7 +61,7 @@ export default function PricingPage() {
             </div>
             <div className="flex flex-col gap-3">
               <BookCallLink
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+                className="btn-primary"
                 placement="pricing_bottom_cta"
               >
                 Book a free call
@@ -79,7 +79,7 @@ export default function PricingPage() {
               <BookCallLink className="btn-primary" placement="pricing_still_deciding">
                 Book a free call
               </BookCallLink>
-              <Link href="/#contact" className="text-sm font-bold text-text-secondary hover:text-accent">
+              <Link href="/#contact" className="text-sm font-bold text-text-secondary hover:text-accent-strong">
                 Or send a message
               </Link>
             </div>

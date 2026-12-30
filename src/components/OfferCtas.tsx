@@ -35,7 +35,7 @@ export default function OfferCtas({
       {extra}
       <TrackedOfferLink
         href={contactHref}
-        className="text-center text-sm font-bold text-text-secondary transition-colors hover:text-accent"
+        className="inline-flex min-h-11 items-center justify-center text-center text-sm font-bold text-text-secondary transition-colors hover:text-accent-strong"
         offerId={offerId}
         offerName={offerName}
         placement={`${placement}_message`}

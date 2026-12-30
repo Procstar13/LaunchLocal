@@ -10,6 +10,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     overflow-x: clip;
     font-family: 'Inter', system-ui, sans-serif;
   }
@@ -25,11 +26,11 @@
   }
 
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-accent-strong text-white;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+    @apply outline-none ring-2 ring-accent-strong ring-offset-2 ring-offset-background;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -50,13 +51,17 @@
     @apply box-border mx-auto w-full max-w-[1180px] px-5 sm:px-8;
   }
 
+  .section-pad {
+    @apply py-14 sm:py-20;
+  }
+
   .eyebrow {
-    @apply mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent;
+    @apply mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-strong;
   }
 
   .eyebrow::before {
     content: '';
-    @apply h-px w-7 bg-accent;
+    @apply h-px w-7 bg-accent-strong;
   }
 
   .section-title {
@@ -64,15 +69,15 @@
   }
 
   .section-copy {
-    @apply max-w-2xl text-lg leading-8 text-text-secondary;
+    @apply max-w-2xl text-lg leading-7 text-text-secondary;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-lg;
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-accent-strong px-6 py-3 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-lg;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-white px-6 py-3 text-sm font-bold text-text-primary transition-colors duration-200 hover:border-accent hover:text-accent;
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg border border-text-muted bg-white px-6 py-3 text-base font-bold text-text-primary transition-colors duration-200 hover:border-accent-strong hover:bg-accent-soft hover:text-accent-strong;
   }
 
   .card {

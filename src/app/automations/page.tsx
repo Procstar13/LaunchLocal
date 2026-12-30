@@ -52,7 +52,7 @@ export default function AutomationsPage() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <BookCallLink
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+              className="btn-primary"
               placement="automations_hero"
               offerId="business_process_audit"
               offerName="Business Process Audit"
@@ -109,7 +109,7 @@ export default function AutomationsPage() {
             </div>
             <div className="flex flex-col gap-3">
               <BookCallLink
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-blue-600"
+                className="btn-primary"
                 placement="automations_bottom_cta"
                 offerId="implementation"
                 offerName="Build & Implementation"
