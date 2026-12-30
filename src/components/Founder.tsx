@@ -15,7 +15,7 @@ export default function Founder() {
               alt={founderProfile.photoAlt}
               width={1600}
               height={1200}
-              sizes="(min-width: 1024px) 42vw, calc(100vw - 40px)"
+              sizes="(min-width: 1180px) 452px, (min-width: 1024px) calc((100vw - 96px) * 5 / 12), calc(100vw - 40px)"
               className="h-auto w-full rounded-xl"
             />
           </div>
