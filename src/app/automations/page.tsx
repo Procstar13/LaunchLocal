@@ -88,7 +88,7 @@ export default function AutomationsPage() {
           <ol className="mt-12 divide-y divide-line border-y border-line">
             {offerings.map((item, index) => (
               <li key={item.title} className="grid gap-4 py-8 sm:grid-cols-[70px_0.7fr_1.2fr] sm:items-start sm:gap-8">
-                <span className="text-sm font-bold text-accent">0{index + 1}</span>
+                <span className="text-sm font-bold text-accent-strong">0{index + 1}</span>
                 <h3 className="font-display text-2xl font-bold leading-tight text-text-primary">{item.title}</h3>
                 <p className="max-w-2xl leading-7 text-text-secondary">{item.description}</p>
               </li>

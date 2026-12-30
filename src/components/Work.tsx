@@ -44,7 +44,7 @@ export default function Work() {
   }
 
   return (
-    <section className="bg-background py-10 sm:py-14">
+    <section id="examples" className="bg-background py-10 sm:py-14">
       <div className="page-shell">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -52,7 +52,7 @@ export default function Work() {
             <h2 className="section-title">A connected system still needs a clear front door.</h2>
           </div>
           <p className="max-w-sm text-base leading-6 text-text-secondary">
-            We also build practical websites and directories for Gilbert and Phoenix businesses. These are selected web builds—not automation case studies.
+            We also build practical websites and directories. Selected web builds are shown here.
           </p>
         </div>
 

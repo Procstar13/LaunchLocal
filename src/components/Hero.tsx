@@ -7,16 +7,13 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:48px_48px] opacity-35" />
       <div className="page-shell relative grid min-w-0 items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20">
         <div className="relative z-10 min-w-0 max-w-2xl">
-          <div className="eyebrow">AI education and implementation for Gilbert &amp; Phoenix businesses</div>
+          <div className="eyebrow">AI education &amp; implementation · Gilbert &amp; Phoenix</div>
           <h1 className="font-display text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-text-primary sm:text-[3.5rem] lg:text-[4rem]">
             Understand AI.
-            <span className="mt-1 block text-accent">Improve your business.</span>
+            <span className="mt-1 block text-accent-strong">Improve your business.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-7 text-text-secondary">
-            Learn to use AI in the work you already do. We&apos;ll help your team serve customers better and grow the business, while keeping people at the center.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-6 text-text-secondary">
-            AI should make a company more human, not less, and grow the business, not just cut headcount.
+            Learn to use AI in the work you already do. We&apos;ll help your team serve customers better and grow the business, while keeping people at the center. AI should make a company more human, not less, and grow the business, not just reduce headcount.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <BookCallLink className="btn-primary w-full sm:w-auto" placement="homepage_hero">
@@ -33,10 +30,10 @@ export default function Hero() {
             </Link>
           </p>
           <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line pt-5 text-sm font-semibold text-text-secondary sm:flex sm:flex-wrap sm:gap-x-8">
-            <span>Gilbert &amp; Phoenix</span>
             <span>Lead routing</span>
             <span>CRM workflows</span>
             <span>Follow-up</span>
+            <span>Reporting</span>
           </div>
         </div>
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import BookCallLink from '@/components/BookCallLink'
 import Pricing from '../../components/Pricing'
+import Work from '@/components/Work'
 import { comparisonRows, pricingFootnote, pricingTiers, veteranDiscountNote } from '@/data/pricing'
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function PricingPage() {
   return (
     <div>
       <Pricing />
+      <Work />
 
       <section className="bg-background py-24 sm:py-32">
         <div className="page-shell">

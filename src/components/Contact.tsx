@@ -293,7 +293,7 @@ export default function Contact() {
         <div className="min-w-0">
           <div className="rounded-xl bg-background p-6 shadow-[0_30px_70px_rgba(30,64,175,0.25)] sm:p-8">
             <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-text-muted">Send a message</p>
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name Field */}
               <div>
                 <label htmlFor="name" className="mb-2 block text-sm font-bold text-text-primary">
@@ -308,7 +308,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.name 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Enter your full name"
                 />
@@ -331,7 +331,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.email 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Enter your email address"
                 />
@@ -354,7 +354,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.businessName 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Enter your business name"
                 />
@@ -376,7 +376,7 @@ export default function Contact() {
                   className={`w-full rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.offering
                       ? 'border-red-500 focus:ring-red-500'
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                 >
                   <option value="">Choose an offer</option>
@@ -403,7 +403,7 @@ export default function Contact() {
                   className={`w-full resize-none rounded-lg border bg-white px-4 py-3.5 text-text-primary ${
                     errors.message 
                       ? 'border-red-500 focus:ring-red-500' 
-                      : 'border-text-muted/30 focus:border-accent'
+                      : 'border-text-muted focus:border-accent-strong'
                   }`}
                   placeholder="Tell us what you would like to learn, improve, or build."
                 />

@@ -240,7 +240,7 @@ export async function POST(request: NextRequest) {
           </p>
         </div>
       `,
-      replyTo: sanitizedEmail
+      reply_to: sanitizedEmail
     }
 
     let resendResponse

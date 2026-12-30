@@ -1,5 +1,4 @@
 import Hero from '@/components/Hero'
-import Work from '@/components/Work'
 import Pricing from '../components/Pricing'
 import Benefits from '@/components/Benefits'
 import Founder from '@/components/Founder'
@@ -15,7 +14,6 @@ export default function Home() {
       <Founder />
       <About />
       <Pricing compact />
-      <Work />
       <FAQ />
       <Contact />
     </div>

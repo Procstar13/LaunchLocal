@@ -110,7 +110,7 @@ export default function WebsiteTuneUpPage() {
                 key={item.title}
                 className="grid gap-4 py-8 sm:grid-cols-[80px_0.8fr_1.2fr] sm:items-start sm:gap-8"
               >
-                <span className="font-display text-sm font-bold text-accent">0{index + 1}</span>
+                <span className="font-display text-sm font-bold text-accent-strong">0{index + 1}</span>
                 <h3 className="font-display text-2xl font-bold leading-tight text-text-primary">{item.title}</h3>
                 <p className="max-w-xl leading-7 text-text-secondary">{item.description}</p>
               </article>
@@ -126,7 +126,7 @@ export default function WebsiteTuneUpPage() {
           <ol className="mt-12 divide-y divide-line border-y border-line">
             {steps.map((step, index) => (
               <li key={step.title} className="grid gap-4 py-8 sm:grid-cols-[70px_0.55fr_1.2fr] sm:gap-8">
-                <span className="text-sm font-bold text-accent">0{index + 1}</span>
+                <span className="text-sm font-bold text-accent-strong">0{index + 1}</span>
                 <h3 className="font-display text-2xl font-bold text-text-primary">{step.title}</h3>
                 <p className="max-w-2xl leading-7 text-text-secondary">{step.description}</p>
               </li>
@@ -168,7 +168,7 @@ export default function WebsiteTuneUpPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/pricing" className="mt-8 inline-flex text-sm font-bold text-text-primary hover:text-accent">
+            <Link href="/pricing" className="mt-8 inline-flex text-sm font-bold text-text-primary hover:text-accent-strong">
               See Local Business Launch <span aria-hidden="true">→</span>
             </Link>
           </article>

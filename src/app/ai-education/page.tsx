@@ -99,7 +99,7 @@ export default function AIEducationPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {individualSessions.map((session) => (
               <article key={session.title} className="flex flex-col rounded-xl border border-line bg-white p-8 shadow-sm">
-                <p className="text-sm font-bold text-accent">{session.duration}</p>
+                <p className="text-sm font-bold text-accent-strong">{session.duration}</p>
                 <h3 className="mt-4 font-display text-3xl font-bold text-text-primary">{session.title}</h3>
                 <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">{session.price}</p>
                 <p className="mt-5 leading-7 text-text-secondary">{session.description}</p>
@@ -127,7 +127,7 @@ export default function AIEducationPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {businessSessions.map((session) => (
               <article key={session.title} className="flex flex-col rounded-xl border border-line bg-white p-8 shadow-sm">
-                <p className="text-sm font-bold text-accent">{session.duration}</p>
+                <p className="text-sm font-bold text-accent-strong">{session.duration}</p>
                 <h3 className="mt-4 font-display text-3xl font-bold text-text-primary">{session.title}</h3>
                 <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">{session.price}</p>
                 <p className="mt-5 leading-7 text-text-secondary">{session.description}</p>
@@ -158,7 +158,7 @@ export default function AIEducationPage() {
           </div>
           <div className="mt-10 grid overflow-hidden rounded-xl border border-line lg:grid-cols-2">
             <article className="bg-background p-7 sm:p-10">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Training</p>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent-strong">Training</p>
               <h3 className="mt-3 font-display text-3xl font-bold text-text-primary">Your team runs the process.</h3>
               <ul className="mt-6 space-y-4 text-sm leading-6 text-text-secondary">
                 <li className="flex gap-3"><span className="text-accent">✓</span>Prompts, templates, and operating guides</li>
