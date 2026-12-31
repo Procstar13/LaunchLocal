@@ -79,7 +79,7 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
           The form did not load on this page.{' '}
           <a
             href={HOSTED_FORM_URL}
-            className="font-bold text-text-primary underline decoration-line underline-offset-4 hover:text-accent"
+            className="font-bold text-text-primary underline decoration-line underline-offset-4 hover:text-accent-strong"
             target="_blank"
             rel="noreferrer"
           >

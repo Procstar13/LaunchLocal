@@ -19,7 +19,7 @@ export default function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-6 text-text-secondary">
               Get <span className="font-semibold text-text-primary">The Lever</span>, short emails on practical AI for small businesses.
             </p>
-            <Link href="/newsletter" className="mt-3 inline-flex border-b border-text-primary pb-1 text-sm font-bold text-text-primary hover:text-accent">
+            <Link href="/newsletter" className="mt-3 inline-flex min-h-11 items-center border-b border-text-primary pb-1 text-sm font-bold text-text-primary hover:text-accent-strong">
               Subscribe to the newsletter
             </Link>
           </div>

@@ -48,7 +48,7 @@ export default function NewsletterPage() {
             <ul className="mt-8 space-y-3 text-base leading-7 text-text-secondary">
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex gap-3">
-                  <span className="text-accent" aria-hidden="true">✓</span>
+                  <span className="text-accent-strong" aria-hidden="true">✓</span>
                   {benefit}
                 </li>
               ))}
