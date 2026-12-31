@@ -3,13 +3,14 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { siteConfig } from '@/config/site'
+import { isNewsletterEnabled, siteConfig } from '@/config/site'
 import BookCallLink from '@/components/BookCallLink'
 import BrandMark from '@/components/BrandMark'
 
 export default function Header() {
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const isNewsletter = pathname === '/newsletter'
 
   useEffect(() => {
     setIsMobileMenuOpen(false)
@@ -20,6 +21,7 @@ export default function Header() {
     { href: '/#process', label: 'Our approach' },
     { href: '/automations', label: 'Audits & Automation' },
     { href: '/pricing', label: 'Web services' },
+    ...(isNewsletterEnabled() ? [{ href: '/newsletter', label: 'Newsletter' }] : []),
   ]
 
   return (
@@ -32,7 +34,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary navigation">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -44,19 +46,21 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <BookCallLink
-            className="btn-primary min-h-11 px-5 text-sm"
-            placement="desktop_header"
-          >
-            Book a free call
-          </BookCallLink>
+        <div className="hidden lg:block">
+          {!isNewsletter && (
+            <BookCallLink
+              className="btn-primary min-h-11 px-5 text-sm"
+              placement="desktop_header"
+            >
+              Book a free call
+            </BookCallLink>
+          )}
         </div>
 
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen((open) => !open)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-line text-text-primary md:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-text-primary lg:hidden"
           aria-label="Toggle navigation"
           aria-expanded={isMobileMenuOpen}
         >
@@ -71,7 +75,7 @@ export default function Header() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="border-t border-line bg-background md:hidden">
+        <div className="border-t border-line bg-background lg:hidden">
           <nav className="page-shell flex flex-col py-5" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link
@@ -82,12 +86,14 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <BookCallLink
-              className="btn-primary mt-5"
-              placement="mobile_menu"
-            >
-              Book a free call
-            </BookCallLink>
+            {!isNewsletter && (
+              <BookCallLink
+                className="btn-primary mt-5"
+                placement="mobile_menu"
+              >
+                Book a free call
+              </BookCallLink>
+            )}
           </nav>
         </div>
       )}
