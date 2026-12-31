@@ -102,6 +102,10 @@ RESEND_API_KEY=your_resend_api_key_here
 # reCAPTCHA v3
 NEXT_PUBLIC_RECAPTCHA_SITE_KEY=your_recaptcha_site_key_here
 RECAPTCHA_SECRET_KEY=your_recaptcha_secret_key_here
+
+# Kit newsletter form. Leave unset to hide /newsletter, nav links, and the homepage signup.
+# Published inline form UID: 38b30a1d48
+NEXT_PUBLIC_KIT_FORM_UID=38b30a1d48
 ```
 
 ## 🎯 Next Steps

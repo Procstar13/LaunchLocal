@@ -19,6 +19,10 @@ export function getKitEmbedSrc() {
   return kitFormUid ? `https://levervantage.kit.com/${kitFormUid}/index.js` : ''
 }
 
+export function getKitHostedFormUrl() {
+  return kitFormUid ? `https://levervantage.kit.com/${kitFormUid}` : ''
+}
+
 export const siteConfig = {
   name: 'LeverVantage',
   url: 'https://levervantage.com',

@@ -1,8 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { getKitEmbedSrc, getKitFormUid, siteConfig } from '@/config/site'
+import { getKitEmbedSrc, getKitFormUid, getKitHostedFormUrl, siteConfig } from '@/config/site'
 
 function formLooksMounted(container: HTMLElement) {
   return Boolean(
@@ -78,28 +77,41 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
       {mounted && status === 'loading' && (
         <p className="mt-3 text-sm text-text-muted">Loading the sign-up form…</p>
       )}
-      {mounted && status === 'error' && (
+      {mounted && status === 'error' && getKitHostedFormUrl() && (
         <p className="mt-3 text-sm leading-6 text-text-secondary">
           The form did not load on this page.{' '}
-          <Link
-            href="/#contact"
+          <a
+            href={getKitHostedFormUrl()}
             className="font-bold text-text-primary underline decoration-line underline-offset-4 hover:text-accent-strong"
+            target="_blank"
+            rel="noreferrer"
           >
-            Send a message instead
-          </Link>
+            Subscribe on the hosted form
+          </a>
           .
         </p>
       )}
       <noscript>
         <p className="text-sm leading-6 text-text-secondary">
-          JavaScript is required to load the {siteConfig.newsletter.name} sign-up form.{' '}
-          <a
-            href={`mailto:${siteConfig.contactEmail}`}
-            className="font-bold text-text-primary underline decoration-line underline-offset-4"
-          >
-            Email {siteConfig.contactEmail}
-          </a>
-          .
+          {getKitHostedFormUrl() ? (
+            <a
+              href={getKitHostedFormUrl()}
+              className="font-bold text-text-primary underline decoration-line underline-offset-4"
+            >
+              Subscribe to {siteConfig.newsletter.name}
+            </a>
+          ) : (
+            <>
+              JavaScript is required to load the {siteConfig.newsletter.name} sign-up form.{' '}
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="font-bold text-text-primary underline decoration-line underline-offset-4"
+              >
+                Email {siteConfig.contactEmail}
+              </a>
+              .
+            </>
+          )}
         </p>
       </noscript>
     </div>
