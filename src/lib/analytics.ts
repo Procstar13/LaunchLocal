@@ -10,6 +10,7 @@ export type OfferId =
   | 'local_business_launch'
   | 'local_growth'
   | 'website_tune_up'
+  | 'marketing_ad_research'
   | 'not_sure'
 
 export type OfferAnalytics = {
@@ -48,6 +49,10 @@ const offersByFormLabel: Record<string, OfferAnalytics> = {
   'Website Tune-Up — starting at $349': {
     offerId: 'website_tune_up',
     offerName: 'Website Tune-Up',
+  },
+  'Marketing & Ad Research': {
+    offerId: 'marketing_ad_research',
+    offerName: 'Marketing & Ad Research',
   },
   'Not sure yet': { offerId: 'not_sure', offerName: 'Not sure yet' },
 }

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import BookCallLink from '@/components/BookCallLink'
 import { getOfferAnalytics, trackLeadGenerated } from '@/lib/analytics'
+import { marketingResearch } from '@/data/marketingResearch'
 
 const offeringOptions = [
   'AI Fundamentals — starting at $250',
@@ -15,6 +16,7 @@ const offeringOptions = [
   'Local Business Launch — starting at $999',
   'Local Growth — custom pricing',
   'Website Tune-Up — starting at $349',
+  'Marketing & Ad Research',
   'Not sure yet',
 ]
 
@@ -81,6 +83,10 @@ export default function Contact() {
       'Business Process Audit': {
         offering: 'Business Process Audit — $650',
         message: 'I would like to request the $650 Business Process Audit. The workflow I would like to improve is:',
+      },
+      [marketingResearch.plan]: {
+        offering: marketingResearch.formOffering,
+        message: marketingResearch.formMessage,
       },
     }
 
