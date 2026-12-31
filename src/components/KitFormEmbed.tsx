@@ -93,12 +93,12 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
       <noscript>
         <p className="text-sm leading-6 text-text-secondary">
           JavaScript is required to load the {siteConfig.newsletter.name} sign-up form.{' '}
-          <Link
-            href="/#contact"
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
             className="font-bold text-text-primary underline decoration-line underline-offset-4"
           >
-            Send a message instead
-          </Link>
+            Email {siteConfig.contactEmail}
+          </a>
           .
         </p>
       </noscript>
