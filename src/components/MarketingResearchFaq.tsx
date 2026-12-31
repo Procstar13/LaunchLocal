@@ -37,6 +37,7 @@ export default function MarketingResearchFaq() {
     <div className="border-t border-line">
       {faqs.map((faq, index) => {
         const isOpen = openIndex === index
+        const panelId = `marketing-research-faq-panel-${index}`
         return (
           <div key={faq.question} className="border-b border-line">
             <button
@@ -44,11 +45,18 @@ export default function MarketingResearchFaq() {
               onClick={() => setOpenIndex(isOpen ? null : index)}
               className="flex w-full items-center justify-between gap-6 py-4 text-left"
               aria-expanded={isOpen}
+              aria-controls={panelId}
             >
               <span className="font-display text-lg font-bold text-text-primary sm:text-xl">{faq.question}</span>
               <span className="text-2xl font-light text-accent-strong" aria-hidden="true">{isOpen ? '−' : '+'}</span>
             </button>
-            {isOpen && <p className="max-w-2xl pb-5 text-base leading-6 text-text-secondary">{faq.answer}</p>}
+            <p
+              id={panelId}
+              hidden={!isOpen}
+              className="max-w-2xl pb-5 text-base leading-6 text-text-secondary"
+            >
+              {faq.answer}
+            </p>
           </div>
         )
       })}

@@ -13,7 +13,7 @@ export const marketingResearch = {
   ],
   contactHref: '/?plan=Marketing%20%26%20Ad%20Research#contact',
   pageHref: '/marketing-research',
-  formOffering: 'Marketing & Ad Research',
+  formOffering: 'Marketing & Ad Research — $549',
   formMessage:
     'I would like to discuss Marketing & Ad Research. The service I would like to promote is:',
 } as const

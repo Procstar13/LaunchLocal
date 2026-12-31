@@ -50,7 +50,7 @@ const offersByFormLabel: Record<string, OfferAnalytics> = {
     offerId: 'website_tune_up',
     offerName: 'Website Tune-Up',
   },
-  'Marketing & Ad Research': {
+  'Marketing & Ad Research — $549': {
     offerId: 'marketing_ad_research',
     offerName: 'Marketing & Ad Research',
   },

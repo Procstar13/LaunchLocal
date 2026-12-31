@@ -16,7 +16,7 @@ const offeringOptions = [
   'Local Business Launch — starting at $999',
   'Local Growth — custom pricing',
   'Website Tune-Up — starting at $349',
-  'Marketing & Ad Research',
+  'Marketing & Ad Research — $549',
   'Not sure yet',
 ]
 

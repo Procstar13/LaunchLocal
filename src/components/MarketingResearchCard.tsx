@@ -8,7 +8,7 @@ export default function MarketingResearchCard({
   placement: string
 }) {
   return (
-    <article className="flex flex-col rounded-xl border border-line bg-white p-6 shadow-sm sm:p-8">
+    <article className="mx-auto flex w-full max-w-2xl flex-col rounded-xl border border-line bg-white p-6 shadow-sm sm:p-8">
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-strong">
         {marketingResearch.cardEyebrow}
       </p>
@@ -30,10 +30,11 @@ export default function MarketingResearchCard({
           offerId="marketing_ad_research"
           offerName={marketingResearch.name}
           extra={
-            <Link href={marketingResearch.pageHref} className="btn-secondary">
+            <Link href={marketingResearch.pageHref} className="btn-secondary w-full sm:w-auto">
               Explore Marketing &amp; Ad Research →
             </Link>
           }
+          className="sm:items-start"
         />
       </div>
     </article>
