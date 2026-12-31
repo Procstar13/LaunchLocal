@@ -18,7 +18,7 @@ export default function Header() {
 
   const links = [
     { href: '/ai-education', label: 'AI Education' },
-    { href: '/#services', label: 'Our approach' },
+    { href: '/#process', label: 'Our approach' },
     { href: '/automations', label: 'Audits & Automation' },
     { href: '/pricing', label: 'Web services' },
     { href: '/newsletter', label: 'Newsletter' },
@@ -49,7 +49,7 @@ export default function Header() {
         <div className="hidden lg:block">
           {!isNewsletter && (
             <BookCallLink
-              className="btn-primary min-h-10 px-5"
+              className="btn-primary min-h-11 px-5 text-sm"
               placement="desktop_header"
             >
               Book a free call

@@ -6,15 +6,15 @@ import BrandMark from '@/components/BrandMark'
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-section-bg">
-      <div className="page-shell py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr_0.7fr]">
+      <div className="page-shell py-10">
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr_0.7fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2" aria-label={`${siteConfig.name} home`}>
               <BrandMark size={40} />
               <span className="font-display text-2xl font-extrabold tracking-[-0.045em] text-text-primary">{siteConfig.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-base leading-7 text-text-secondary">
-              Practical AI education, business process audits, and custom implementations for small businesses.
+              Practical AI education, business process audits, and custom implementations for Gilbert, Phoenix, and nearby Arizona businesses.
             </p>
             <p className="mt-5 max-w-sm text-sm leading-6 text-text-secondary">
               Get <span className="font-semibold text-text-primary">The Lever</span>, short emails on practical AI for small businesses.
@@ -41,7 +41,7 @@ export default function Footer() {
             <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-text-muted">Start here</h2>
             <p className="mt-4 text-sm leading-6 text-text-secondary">Book a free discovery call, or send a message if you would rather write first.</p>
             <BookCallLink
-              className="mt-4 inline-flex border-b border-text-primary pb-1 text-sm font-bold text-text-primary hover:text-accent"
+              className="mt-4 inline-flex min-h-11 items-center border-b border-text-primary pb-1 text-sm font-bold text-text-primary hover:text-accent-strong"
               placement="footer_start_here"
             >
               Book a free call
@@ -52,8 +52,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. Arizona, USA.</p>
+        <div className="mt-8 flex flex-col gap-4 border-t border-line pt-5 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {siteConfig.name}. Gilbert &amp; Phoenix, Arizona.</p>
           <div className="flex gap-5">
             <Link href="/privacy" className="hover:text-text-primary">Privacy</Link>
             <Link href="/terms" className="hover:text-text-primary">Terms</Link>

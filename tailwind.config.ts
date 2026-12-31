@@ -16,6 +16,10 @@ const config: Config = {
         'text-muted': '#64748b',
         line: '#e2e8f0',
         accent: '#3b82f6',
+        'accent-strong': '#2563eb',
+        'accent-hover': '#1d4ed8',
+        'accent-soft': '#eff6ff',
+        'accent-on-dark': '#93c5fd',
       },
       fontFamily: {
         display: ['Poppins', 'sans-serif'],
