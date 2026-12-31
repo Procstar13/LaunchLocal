@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { siteConfig } from '@/config/site'
+import { isNewsletterEnabled, siteConfig } from '@/config/site'
 import BookCallLink from '@/components/BookCallLink'
 import BrandMark from '@/components/BrandMark'
 
@@ -21,7 +21,7 @@ export default function Header() {
     { href: '/#process', label: 'Our approach' },
     { href: '/automations', label: 'Audits & Automation' },
     { href: '/pricing', label: 'Web services' },
-    { href: '/newsletter', label: 'Newsletter' },
+    ...(isNewsletterEnabled() ? [{ href: '/newsletter', label: 'Newsletter' }] : []),
   ]
 
   return (
@@ -60,7 +60,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen((open) => !open)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-line text-text-primary lg:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-text-primary lg:hidden"
           aria-label="Toggle navigation"
           aria-expanded={isMobileMenuOpen}
         >

@@ -1,11 +1,8 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { siteConfig } from '@/config/site'
-
-const FORM_UID = siteConfig.newsletter.formUid
-const EMBED_SRC = siteConfig.newsletter.embedSrc
-const HOSTED_FORM_URL = siteConfig.newsletter.hostedFormUrl
+import { getKitEmbedSrc, getKitFormUid, siteConfig } from '@/config/site'
 
 function formLooksMounted(container: HTMLElement) {
   return Boolean(
@@ -15,11 +12,18 @@ function formLooksMounted(container: HTMLElement) {
 
 export default function KitFormEmbed({ className = '' }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
   useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
     const container = containerRef.current
-    if (!container) return
+    const formUid = getKitFormUid()
+    const embedSrc = getKitEmbedSrc()
+    if (!container || !formUid || !embedSrc) return
 
     let cancelled = false
     setStatus('loading')
@@ -27,8 +31,8 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
 
     const script = document.createElement('script')
     script.async = true
-    script.dataset.uid = FORM_UID
-    script.src = EMBED_SRC
+    script.dataset.uid = formUid
+    script.src = embedSrc
 
     const markReady = () => {
       if (!cancelled && formLooksMounted(container)) {
@@ -68,34 +72,34 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
     <div className={className}>
       <div
         ref={containerRef}
-        className={`kit-form-embed ${status === 'loading' ? 'min-h-[12rem]' : ''}`}
+        className={`kit-form-embed ${mounted && status === 'loading' ? 'min-h-[12rem]' : ''}`}
         aria-live="polite"
       />
-      {status === 'loading' && (
+      {mounted && status === 'loading' && (
         <p className="mt-3 text-sm text-text-muted">Loading the sign-up form…</p>
       )}
-      {status === 'error' && (
+      {mounted && status === 'error' && (
         <p className="mt-3 text-sm leading-6 text-text-secondary">
           The form did not load on this page.{' '}
-          <a
-            href={HOSTED_FORM_URL}
+          <Link
+            href="/#contact"
             className="font-bold text-text-primary underline decoration-line underline-offset-4 hover:text-accent-strong"
-            target="_blank"
-            rel="noreferrer"
           >
-            Subscribe on the hosted form
-          </a>
+            Send a message instead
+          </Link>
           .
         </p>
       )}
       <noscript>
         <p className="text-sm leading-6 text-text-secondary">
-          <a
-            href={HOSTED_FORM_URL}
+          JavaScript is required to load the {siteConfig.newsletter.name} sign-up form.{' '}
+          <Link
+            href="/#contact"
             className="font-bold text-text-primary underline decoration-line underline-offset-4"
           >
-            Subscribe to {siteConfig.newsletter.name}
-          </a>
+            Send a message instead
+          </Link>
+          .
         </p>
       </noscript>
     </div>

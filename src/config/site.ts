@@ -1,3 +1,17 @@
+const kitFormUid = process.env.NEXT_PUBLIC_KIT_FORM_UID?.trim() ?? ''
+
+export function isNewsletterEnabled() {
+  return kitFormUid.length > 0
+}
+
+export function getKitFormUid() {
+  return kitFormUid
+}
+
+export function getKitEmbedSrc() {
+  return kitFormUid ? `https://levervantage.kit.com/${kitFormUid}/index.js` : ''
+}
+
 export const siteConfig = {
   name: 'LeverVantage',
   url: 'https://levervantage.com',
@@ -10,8 +24,5 @@ export const siteConfig = {
   newsletter: {
     name: 'The Lever',
     path: '/newsletter',
-    formUid: '202bf6b97d',
-    embedSrc: 'https://levervantage.kit.com/202bf6b97d/index.js',
-    hostedFormUrl: 'https://levervantage.kit.com/202bf6b97d',
   },
 } as const

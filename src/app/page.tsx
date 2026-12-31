@@ -6,6 +6,7 @@ import About from '@/components/About'
 import FAQ from '@/components/FAQ'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import Contact from '@/components/Contact'
+import { isNewsletterEnabled } from '@/config/site'
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
       <About />
       <Pricing compact />
       <FAQ />
-      <NewsletterSignup />
+      {isNewsletterEnabled() && <NewsletterSignup />}
       <Contact />
     </div>
   )

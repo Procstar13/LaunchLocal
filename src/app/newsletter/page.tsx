@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import KitFormEmbed from '@/components/KitFormEmbed'
-import { siteConfig } from '@/config/site'
+import { isNewsletterEnabled, siteConfig } from '@/config/site'
 
 const title = 'The Lever: Practical AI for Small Businesses'
 const description =
@@ -33,6 +34,8 @@ const benefits = [
 ]
 
 export default function NewsletterPage() {
+  if (!isNewsletterEnabled()) notFound()
+
   return (
     <div>
       <section className="border-b border-line bg-background py-10 sm:py-16 lg:py-20">
