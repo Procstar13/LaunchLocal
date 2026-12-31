@@ -8,10 +8,11 @@ export default function StickyCta() {
   const pathname = usePathname()
   const [visible, setVisible] = useState(false)
   const isQuestionnaire = pathname === '/business-audit' || pathname.startsWith('/business-audit/')
+  const isNewsletter = pathname === '/newsletter'
 
   useEffect(() => {
     const update = () => {
-      if (isQuestionnaire) { setVisible(false); return }
+      if (isQuestionnaire || isNewsletter) { setVisible(false); return }
       const pastIntro = window.scrollY > 360
       const contact = document.getElementById('contact')
       const booking = document.getElementById('book')
@@ -38,14 +39,14 @@ export default function StickyCta() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [pathname, isQuestionnaire])
+  }, [pathname, isQuestionnaire, isNewsletter])
 
   useEffect(() => {
     document.body.classList.toggle('pb-24', visible)
     return () => document.body.classList.remove('pb-24')
   }, [visible])
 
-  if (isQuestionnaire) return null
+  if (isQuestionnaire || isNewsletter) return null
 
   return (
     <div

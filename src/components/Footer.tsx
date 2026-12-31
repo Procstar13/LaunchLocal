@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { siteConfig } from '@/config/site'
+import { isNewsletterEnabled, siteConfig } from '@/config/site'
 import BookCallLink from '@/components/BookCallLink'
 import BrandMark from '@/components/BrandMark'
 
@@ -16,6 +16,16 @@ export default function Footer() {
             <p className="mt-4 max-w-sm text-base leading-7 text-text-secondary">
               Practical AI education, business process audits, and custom implementations for Gilbert, Phoenix, and nearby Arizona businesses.
             </p>
+            {isNewsletterEnabled() && (
+              <>
+                <p className="mt-5 max-w-sm text-sm leading-6 text-text-secondary">
+                  Get <span className="font-semibold text-text-primary">The Lever</span>, short emails on practical AI for small businesses.
+                </p>
+                <Link href="/newsletter" className="mt-3 inline-flex min-h-11 items-center border-b border-text-primary pb-1 text-sm font-bold text-text-primary hover:text-accent-strong">
+                  Subscribe to the newsletter
+                </Link>
+              </>
+            )}
           </div>
 
           <div>
@@ -25,6 +35,9 @@ export default function Footer() {
               <Link href="/#process" className="hover:text-text-primary">Our process</Link>
               <Link href="/pricing" className="hover:text-text-primary">Website services</Link>
               <Link href="/ai-education" className="hover:text-text-primary">AI Education</Link>
+              {isNewsletterEnabled() && (
+                <Link href="/newsletter" className="hover:text-text-primary">Newsletter</Link>
+              )}
               <Link href="/website-tune-up" className="hover:text-text-primary">Website Tune-Up</Link>
               <Link href="/book" className="hover:text-text-primary">Book a call</Link>
             </nav>
