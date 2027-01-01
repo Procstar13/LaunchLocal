@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import BookCallLink from '@/components/BookCallLink'
 import Pricing from '../../components/Pricing'
+import MarketingResearchSection from '@/components/MarketingResearchSection'
 import Work from '@/components/Work'
 import { comparisonRows, pricingFootnote, pricingTiers, veteranDiscountNote } from '@/data/pricing'
 
@@ -15,6 +16,7 @@ export default function PricingPage() {
   return (
     <div>
       <Pricing />
+      <MarketingResearchSection />
       <Work />
 
       <section className="bg-section-bg py-24 sm:py-32">

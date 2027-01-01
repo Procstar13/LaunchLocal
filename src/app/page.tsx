@@ -3,6 +3,7 @@ import Pricing from '../components/Pricing'
 import Benefits from '@/components/Benefits'
 import Founder from '@/components/Founder'
 import About from '@/components/About'
+import MarketingResearchSection from '@/components/MarketingResearchSection'
 import FAQ from '@/components/FAQ'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import Contact from '@/components/Contact'
@@ -15,6 +16,7 @@ export default function Home() {
       <Benefits />
       <Founder />
       <About />
+      <MarketingResearchSection compact />
       <Pricing compact />
       <FAQ />
       {isNewsletterEnabled() && <NewsletterSignup />}

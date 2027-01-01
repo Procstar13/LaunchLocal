@@ -35,6 +35,7 @@ export default function Footer() {
               <Link href="/#process" className="hover:text-text-primary">Our process</Link>
               <Link href="/pricing" className="hover:text-text-primary">Website services</Link>
               <Link href="/ai-education" className="hover:text-text-primary">AI Education</Link>
+              <Link href="/marketing-research" className="hover:text-text-primary">Marketing &amp; Ad Research</Link>
               {isNewsletterEnabled() && (
                 <Link href="/newsletter" className="hover:text-text-primary">Newsletter</Link>
               )}

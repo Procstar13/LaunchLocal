@@ -11,6 +11,7 @@ type OfferCtasProps = {
   primaryClassName?: string
   secondaryLabel?: string
   extra?: ReactNode
+  className?: string
 }
 
 export default function OfferCtas({
@@ -21,9 +22,10 @@ export default function OfferCtas({
   primaryClassName = 'btn-primary',
   secondaryLabel = 'Or send a message',
   extra,
+  className,
 }: OfferCtasProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className={`flex flex-col gap-3 ${className ?? ''}`.trim()}>
       <BookCallLink
         className={primaryClassName}
         placement={placement}
