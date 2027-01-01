@@ -88,6 +88,17 @@ The site is configured for Vercel deployment with:
 - **Best Practices**: >95
 - **SEO**: >95
 
+## Analytics
+
+Google Analytics loads only on `levervantage.com` and `www.levervantage.com`. Preview deployments, localhost, and `launchlocalaz.com` do not load gtag, and event helpers are no-ops there.
+
+Internal traffic: visit any page with `?internal=1` to set a first-party `lv_internal=1` cookie (1 year, `Path=/`, `SameSite=Lax`). Visit with `?internal=0` to clear it. When the cookie is present, gtag is configured with `traffic_type: 'internal'` so a GA4 internal-traffic filter can exclude those hits.
+
+Conversion events:
+
+- `generate_lead` with `method`: `booking_click` (Google Calendar booking CTAs), `contact_click` (contact CTAs), `form_submit` (successful homepage contact form), `email` (`mailto:` clicks), or `phone` (`tel:` clicks). Offering/plan params are included when available.
+- `sign_up` with `method: 'kit'` and `location`: `newsletter_page` or `homepage_embed` after a successful Kit newsletter submission.
+
 ## 🔑 Environment Variables
 
 Create a `.env.local` file with:

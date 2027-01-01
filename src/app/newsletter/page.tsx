@@ -11,6 +11,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: true, follow: true },
   alternates: { canonical: '/newsletter' },
   openGraph: {
     title: `${title} | ${siteConfig.name}`,

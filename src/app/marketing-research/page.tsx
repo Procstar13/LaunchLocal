@@ -2,13 +2,26 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import BookCallLink from '@/components/BookCallLink'
 import MarketingResearchFaq from '@/components/MarketingResearchFaq'
+import { siteConfig } from '@/config/site'
 import { marketingResearch } from '@/data/marketingResearch'
 
+const title = 'Marketing & Ad Research for Small Businesses'
+const description =
+  'See what your customers are asking about and what competitors\' ads leave out. LeverVantage delivers a short research report, a messaging plan, and 10–20 ad and social post angles for small businesses in Gilbert, Phoenix, and nearby Arizona.'
+
 export const metadata: Metadata = {
-  title: 'Marketing & Ad Research for Small Businesses',
-  description:
-    'See what your customers are asking about and what competitors\' ads leave out. LeverVantage delivers a short research report, a messaging plan, and 10–20 ad and social post angles for small businesses in Gilbert, Phoenix, and nearby Arizona.',
+  title,
+  description,
+  robots: { index: true, follow: true },
   alternates: { canonical: '/marketing-research' },
+  openGraph: {
+    title: `${title} | ${siteConfig.name}`,
+    description,
+    type: 'website',
+    locale: 'en_US',
+    url: `${siteConfig.url}/marketing-research`,
+    siteName: siteConfig.name,
+  },
 }
 
 const fitPoints = [

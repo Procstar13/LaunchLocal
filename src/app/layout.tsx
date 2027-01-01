@@ -4,6 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import StickyCta from '@/components/StickyCta'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import AnalyticsListeners from '@/components/AnalyticsListeners'
 import { siteConfig } from '@/config/site'
 
 export const metadata: Metadata = {
@@ -77,6 +78,7 @@ export default function RootLayout({
           }}
         />
         <GoogleAnalytics />
+        <AnalyticsListeners />
         <Header />
         <main className="flex-1">
           {children}

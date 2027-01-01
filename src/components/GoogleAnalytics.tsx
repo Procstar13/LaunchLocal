@@ -1,25 +1,18 @@
 'use client'
 
-import Script from 'next/script'
-
-const GA_MEASUREMENT_ID = 'G-99W9PQTM4B'
+import { useEffect } from 'react'
+import { bootAnalytics } from '@/lib/analytics'
 
 export default function GoogleAnalytics() {
-  return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}');
-        `}
-      </Script>
-    </>
-  )
+  useEffect(() => {
+    bootAnalytics()
+
+    const onPopState = () => {
+      bootAnalytics()
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  return null
 }

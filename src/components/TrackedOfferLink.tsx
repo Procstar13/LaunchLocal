@@ -23,5 +23,13 @@ export default function TrackedOfferLink({
     onClick?.(event)
   }
 
-  return <Link {...linkProps} onClick={handleClick} />
+  return (
+    <Link
+      {...linkProps}
+      onClick={handleClick}
+      data-offer-id={offerId}
+      data-offer-name={offerName}
+      data-placement={placement}
+    />
+  )
 }
