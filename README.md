@@ -96,7 +96,8 @@ Internal traffic: visit any page with `?internal=1` to set a first-party `lv_int
 
 Conversion events:
 
-- `generate_lead` with `method`: `booking_click` (Google Calendar booking CTAs), `contact_click` (contact CTAs), `form_submit` (successful homepage contact form), `email` (`mailto:` clicks), or `phone` (`tel:` clicks). Offering/plan params are included when available.
+- `generate_lead` with `method`: `booking_click` (Google Calendar booking CTAs), `form_submit` (successful homepage contact form), `email` (`mailto:` clicks), or `phone` (`tel:` clicks). Offering/plan params are included when available.
+- `contact_cta_click` for contact CTAs that open the on-site form. Offering/plan params are included when available. These clicks are not counted as `generate_lead`, so a later successful form submit is the lead.
 - `sign_up` with `method: 'kit'` and `location`: `newsletter_page` or `homepage_embed` after a successful Kit newsletter submission.
 
 ## 🔑 Environment Variables

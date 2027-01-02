@@ -20,7 +20,6 @@ export type OfferAnalytics = {
 
 export type LeadMethod =
   | 'booking_click'
-  | 'contact_click'
   | 'form_submit'
   | 'email'
   | 'phone'
@@ -78,38 +77,71 @@ const offersByFormLabel: Record<string, OfferAnalytics> = {
 export const isProductionHostname = (hostname: string) =>
   PRODUCTION_HOSTNAMES.includes(hostname as (typeof PRODUCTION_HOSTNAMES)[number])
 
-export const canSendAnalytics = () =>
-  typeof window !== 'undefined' && isProductionHostname(window.location.hostname)
+export const canSendAnalytics = () => {
+  try {
+    return typeof window !== 'undefined' && isProductionHostname(window.location.hostname)
+  } catch {
+    return false
+  }
+}
 
 const readCookie = (name: string) => {
-  if (typeof document === 'undefined') return ''
-  const parts = document.cookie.split(';')
-  for (const part of parts) {
-    const [key, ...rest] = part.trim().split('=')
-    if (key === name) return decodeURIComponent(rest.join('='))
+  try {
+    if (typeof document === 'undefined') return ''
+    const parts = document.cookie.split(';')
+    for (const part of parts) {
+      const trimmed = part.trim()
+      const separator = trimmed.indexOf('=')
+      const key = separator === -1 ? trimmed : trimmed.slice(0, separator)
+      if (key !== name) continue
+      const raw = separator === -1 ? '' : trimmed.slice(separator + 1)
+      try {
+        return decodeURIComponent(raw)
+      } catch {
+        return ''
+      }
+    }
+    return ''
+  } catch {
+    return ''
   }
-  return ''
 }
 
 const writeCookie = (value: string, maxAge: number) => {
-  if (typeof document === 'undefined') return
-  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${INTERNAL_TRAFFIC_COOKIE}=${value}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`
+  try {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return
+    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = `${INTERNAL_TRAFFIC_COOKIE}=${value}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`
+  } catch {
+    // Cookie writes must never interrupt page rendering.
+  }
 }
 
-export const hasInternalTrafficCookie = () => readCookie(INTERNAL_TRAFFIC_COOKIE) === '1'
-
-export const applyInternalTrafficQuery = (search = typeof window === 'undefined' ? '' : window.location.search) => {
-  const value = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search).get('internal')
-  if (value === '1') {
-    writeCookie('1', INTERNAL_COOKIE_MAX_AGE)
-    return true
-  }
-  if (value === '0') {
-    writeCookie('', 0)
+export const hasInternalTrafficCookie = () => {
+  try {
+    return readCookie(INTERNAL_TRAFFIC_COOKIE) === '1'
+  } catch {
     return false
   }
-  return hasInternalTrafficCookie()
+}
+
+export const applyInternalTrafficQuery = (
+  search = typeof window === 'undefined' ? '' : window.location.search
+) => {
+  try {
+    const value = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search).get('internal')
+    if (value === '1') {
+      writeCookie('1', INTERNAL_COOKIE_MAX_AGE)
+      return true
+    }
+    if (value === '0') {
+      writeCookie('', 0)
+      return false
+    }
+    return hasInternalTrafficCookie()
+  } catch {
+    return false
+  }
 }
 
 const ensureGtagStub = () => {
@@ -124,9 +156,13 @@ const ensureGtagStub = () => {
 }
 
 const sendEvent = (eventName: string, parameters: Record<string, string>) => {
-  if (!canSendAnalytics()) return
-  ensureGtagStub()
-  window.gtag?.('event', eventName, parameters)
+  try {
+    if (!canSendAnalytics()) return
+    ensureGtagStub()
+    window.gtag?.('event', eventName, parameters)
+  } catch {
+    // Analytics must never break clicks, form submits, or rendering.
+  }
 }
 
 const compactParams = (parameters: Record<string, string | undefined>) => {
@@ -187,6 +223,25 @@ export const trackSignUp = (location: SignUpLocation) => {
   })
 }
 
+export const trackContactCtaClick = ({
+  offerId,
+  offerName,
+  placement,
+}: {
+  offerId?: string
+  offerName?: string
+  placement?: string
+}) => {
+  sendEvent(
+    'contact_cta_click',
+    compactParams({
+      offer_id: offerId,
+      offer_name: offerName,
+      placement,
+    })
+  )
+}
+
 export const getOfferAnalytics = (formLabel: string): OfferAnalytics =>
   offersByFormLabel[formLabel] ?? {
     offerId: 'not_sure',
@@ -225,28 +280,36 @@ const loadGtagScript = (measurementId: string) => {
 }
 
 export const bootAnalytics = () => {
-  if (typeof window === 'undefined') return
+  try {
+    if (typeof window === 'undefined') return
 
-  applyInternalTrafficQuery()
+    applyInternalTrafficQuery()
 
-  if (!isProductionHostname(window.location.hostname)) return
-  if (window.__lvGaBooted) return
-  window.__lvGaBooted = true
+    if (!isProductionHostname(window.location.hostname)) return
+    if (window.__lvGaBooted) return
+    window.__lvGaBooted = true
 
-  ensureGtagStub()
-  window.gtag?.('js', new Date())
+    ensureGtagStub()
+    window.gtag?.('js', new Date())
 
-  const config: Record<string, string> = {}
-  if (hasInternalTrafficCookie()) {
-    config.traffic_type = 'internal'
+    const config: Record<string, string> = {}
+    if (hasInternalTrafficCookie()) {
+      config.traffic_type = 'internal'
+    }
+    window.gtag?.('config', GA_MEASUREMENT_ID, config)
+    loadGtagScript(GA_MEASUREMENT_ID)
+  } catch {
+    // A failed analytics boot must not crash hydration or navigation.
   }
-  window.gtag?.('config', GA_MEASUREMENT_ID, config)
-  loadGtagScript(GA_MEASUREMENT_ID)
 }
 
 const closestAnchor = (target: EventTarget | null) => {
-  if (!(target instanceof Element)) return null
-  return target.closest('a')
+  try {
+    if (!(target instanceof Element)) return null
+    return target.closest('a')
+  } catch {
+    return null
+  }
 }
 
 const planFromHref = (href: string) => {
@@ -258,44 +321,47 @@ const planFromHref = (href: string) => {
 }
 
 export const handleTrackedClick = (event: MouseEvent) => {
-  const anchor = closestAnchor(event.target)
-  if (!anchor) return
+  try {
+    const anchor = closestAnchor(event.target)
+    if (!anchor) return
 
-  const href = anchor.getAttribute('href')
-  if (!href) return
+    const href = anchor.getAttribute('href')
+    if (!href) return
 
-  const offerId = anchor.dataset.offerId
-  const offerName = anchor.dataset.offerName
-  const placement = anchor.dataset.placement
+    const offerId = anchor.dataset.offerId
+    const offerName = anchor.dataset.offerName
+    const placement = anchor.dataset.placement
 
-  if (href.startsWith('mailto:')) {
-    trackGenerateLead({ method: 'email', offerId, offerName, placement })
-    return
-  }
+    if (href.startsWith('mailto:')) {
+      trackGenerateLead({ method: 'email', offerId, offerName, placement })
+      return
+    }
 
-  if (href.startsWith('tel:')) {
-    trackGenerateLead({ method: 'phone', offerId, offerName, placement })
-    return
-  }
+    if (href.startsWith('tel:')) {
+      trackGenerateLead({ method: 'phone', offerId, offerName, placement })
+      return
+    }
 
-  if (isBookingHref(href)) {
-    trackGenerateLead({
-      method: 'booking_click',
-      offerId: offerId || 'discovery_call',
-      offerName: offerName || 'AI Discovery Call',
-      placement,
-    })
-    return
-  }
+    if (isBookingHref(href)) {
+      trackGenerateLead({
+        method: 'booking_click',
+        offerId: offerId || 'discovery_call',
+        offerName: offerName || 'AI Discovery Call',
+        placement,
+      })
+      return
+    }
 
-  if (isContactCtaHref(href)) {
-    const plan = planFromHref(href)
-    trackGenerateLead({
-      method: 'contact_click',
-      offerId,
-      offerName: offerName || plan,
-      placement,
-    })
+    if (isContactCtaHref(href)) {
+      const plan = planFromHref(href)
+      trackContactCtaClick({
+        offerId,
+        offerName: offerName || plan,
+        placement,
+      })
+    }
+  } catch {
+    // Click tracking must never block navigation.
   }
 }
 
@@ -311,52 +377,72 @@ const collectRoots = (root: ParentNode): ParentNode[] => {
 }
 
 export const kitFormLooksSuccessful = (container: ParentNode) => {
-  for (const root of collectRoots(container)) {
-    const success = root.querySelector(KIT_SUCCESS_SELECTOR)
-    if (success && (success.textContent || '').trim().length > 0) return true
-    const text = root.textContent || ''
-    if (/success!\s*now check your email/i.test(text)) return true
+  try {
+    for (const root of collectRoots(container)) {
+      const success = root.querySelector(KIT_SUCCESS_SELECTOR)
+      if (success && (success.textContent || '').trim().length > 0) return true
+      const text = root.textContent || ''
+      if (/success!\s*now check your email/i.test(text)) return true
+    }
+    return false
+  } catch {
+    return false
   }
-  return false
 }
 
 export const observeKitSignUp = (container: HTMLElement, location: SignUpLocation) => {
-  let sent = false
+  try {
+    let sent = false
 
-  const maybeTrack = () => {
-    if (sent || !kitFormLooksSuccessful(container)) return
-    sent = true
-    trackSignUp(location)
-  }
-
-  const observedRoots = new WeakSet<ParentNode>()
-
-  const observeRoot = (root: ParentNode) => {
-    if (observedRoots.has(root)) return
-    observedRoots.add(root)
-    observer.observe(root, { childList: true, subtree: true, characterData: true })
-    const elements = root.querySelectorAll('*')
-    for (const element of elements) {
-      if (element.shadowRoot) observeRoot(element.shadowRoot)
+    const maybeTrack = () => {
+      try {
+        if (sent || !kitFormLooksSuccessful(container)) return
+        sent = true
+        trackSignUp(location)
+      } catch {
+        // Kit success detection must not break the signup form.
+      }
     }
-  }
 
-  const observer = new MutationObserver(() => {
+    const observedRoots = new WeakSet<ParentNode>()
+
+    const observeRoot = (root: ParentNode) => {
+      if (observedRoots.has(root)) return
+      observedRoots.add(root)
+      observer.observe(root, { childList: true, subtree: true, characterData: true })
+      const elements = root.querySelectorAll('*')
+      for (const element of elements) {
+        if (element.shadowRoot) observeRoot(element.shadowRoot)
+      }
+    }
+
+    const observer = new MutationObserver(() => {
+      try {
+        observeRoot(container)
+        maybeTrack()
+      } catch {
+        // Ignore observer failures so the Kit embed keeps working.
+      }
+    })
+
     observeRoot(container)
     maybeTrack()
-  })
 
-  observeRoot(container)
-  maybeTrack()
+    const onSubmit = () => {
+      window.setTimeout(maybeTrack, 400)
+      window.setTimeout(maybeTrack, 1200)
+    }
+    container.addEventListener('submit', onSubmit, true)
 
-  const onSubmit = () => {
-    window.setTimeout(maybeTrack, 400)
-    window.setTimeout(maybeTrack, 1200)
-  }
-  container.addEventListener('submit', onSubmit, true)
-
-  return () => {
-    observer.disconnect()
-    container.removeEventListener('submit', onSubmit, true)
+    return () => {
+      try {
+        observer.disconnect()
+        container.removeEventListener('submit', onSubmit, true)
+      } catch {
+        // Cleanup should stay silent.
+      }
+    }
+  } catch {
+    return () => {}
   }
 }

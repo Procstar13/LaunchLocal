@@ -6,6 +6,8 @@ import {
   isContactCtaHref,
   isProductionHostname,
   kitFormLooksSuccessful,
+  hasInternalTrafficCookie,
+  trackContactCtaClick,
   trackGenerateLead,
   trackSignUp,
 } from '../src/lib/analytics.ts'
@@ -125,6 +127,37 @@ function installDom(hostname: string, search = '', protocol = 'https:') {
     textContent: 'Success! Now check your email to confirm your subscription.',
   }
   assert.equal(kitFormLooksSuccessful(container as unknown as ParentNode), true)
+}
+
+{
+  const { dataLayer } = installDom('levervantage.com')
+  Object.defineProperty(document, 'cookie', {
+    configurable: true,
+    get() {
+      return 'lv_internal=%'
+    },
+    set() {},
+  })
+  assert.equal(hasInternalTrafficCookie(), false, 'malformed lv_internal cookies are not internal')
+  bootAnalytics()
+  const configCall = dataLayer.find((entry) => (entry as IArguments)[0] === 'config') as IArguments
+  assert.ok(configCall, 'malformed cookies must not prevent analytics boot')
+  assert.equal((configCall[2] as { traffic_type?: string }).traffic_type, undefined)
+}
+
+{
+  const { dataLayer } = installDom('levervantage.com')
+  bootAnalytics()
+  trackContactCtaClick({ offerName: 'Tune-Up', placement: 'pricing_still_deciding' })
+  const contactCall = dataLayer.find(
+    (entry) => (entry as IArguments)[0] === 'event' && (entry as IArguments)[1] === 'contact_cta_click'
+  ) as IArguments
+  assert.ok(contactCall)
+  assert.equal((contactCall[2] as { offer_name: string }).offer_name, 'Tune-Up')
+  const leadCall = dataLayer.find(
+    (entry) => (entry as IArguments)[0] === 'event' && (entry as IArguments)[1] === 'generate_lead'
+  )
+  assert.equal(leadCall, undefined, 'contact CTA clicks must not send generate_lead')
 }
 
 {
