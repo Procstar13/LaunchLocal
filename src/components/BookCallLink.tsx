@@ -33,6 +33,9 @@ export default function BookCallLink({
       className={className}
       onClick={handleClick}
       tabIndex={tabIndex}
+      data-offer-id={offerId}
+      data-offer-name={offerName}
+      data-placement={placement}
     >
       {children}
     </a>

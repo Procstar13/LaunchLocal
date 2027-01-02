@@ -1,18 +1,30 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { getKitEmbedSrc, getKitFormUid, getKitHostedFormUrl, siteConfig } from '@/config/site'
+import { observeKitSignUp, type SignUpLocation } from '@/lib/analytics'
 
 function formLooksMounted(container: HTMLElement) {
-  return Boolean(
-    container.querySelector('form, .formkit-form, [data-sv-form], iframe')
-  )
+  const matches = (root: ParentNode) =>
+    Boolean(root.querySelector('form, .formkit-form, [data-sv-form], iframe'))
+
+  if (matches(container)) return true
+
+  const elements = container.querySelectorAll('*')
+  for (const element of elements) {
+    if (element.shadowRoot && matches(element.shadowRoot)) return true
+  }
+  return false
 }
 
 export default function KitFormEmbed({ className = '' }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
   const [mounted, setMounted] = useState(false)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const signUpLocation: SignUpLocation =
+    pathname === '/newsletter' ? 'newsletter_page' : 'homepage_embed'
 
   useEffect(() => {
     setMounted(true)
@@ -59,13 +71,15 @@ export default function KitFormEmbed({ className = '' }: { className?: string })
     }
 
     container.appendChild(script)
+    const stopSignUpObserver = observeKitSignUp(container, signUpLocation)
 
     return () => {
       cancelled = true
       observer.disconnect()
+      stopSignUpObserver()
       container.replaceChildren()
     }
-  }, [])
+  }, [signUpLocation])
 
   return (
     <div className={className}>
